@@ -255,6 +255,30 @@ private:
     Skin& skin;
 };
 
+class NameButton final : public juce::Button
+{
+public:
+    explicit NameButton (Skin& s) : Button ("About Septima"), skin (s) {}
+    void paintButton (juce::Graphics&, bool over, bool down) override;
+
+private:
+    Skin& skin;
+};
+
+class About final : public juce::Component
+{
+public:
+    explicit About (Skin&);
+    void open();
+    void paint (juce::Graphics&) override;
+    bool keyPressed (const juce::KeyPress&) override;
+    std::function<void()> onClose;
+
+private:
+    Skin& skin;
+    std::vector<std::unique_ptr<TextButton>> links;
+};
+
 class SeptimaEditor final : public juce::AudioProcessorEditor, private juce::Timer
 {
 public:
@@ -309,6 +333,8 @@ private:
     SwatchButton colours;
     Browser browser;
     Schemes schemes;
+    NameButton title;
+    About about;
     juce::TooltipWindow tooltips { this, 900 };
     void step (int);
     void closePanels();

@@ -806,6 +806,85 @@ void Schemes::paint (juce::Graphics& g)
     g.drawText ("Dark", 218, 16, 100, 22, juce::Justification::centredLeft, false);
 }
 
+// About
+
+void NameButton::paintButton (juce::Graphics& g, bool over, bool)
+{
+    const auto& s = skin.get();
+    g.setColour (hex (over ? s.hot : s.ink));
+    g.setFont (Skin::font (29));
+    g.drawText ("Septima", getLocalBounds().withTrimmedLeft (8), juce::Justification::centredLeft, false);
+    focusRing (g, *this, s);
+}
+
+About::About (Skin& s) : skin (s)
+{
+    setTitle ("About Septima");
+    setWantsKeyboardFocus (true);
+    setSize (560, 424);
+    int x = 32;
+    for (const auto& [label, address, width] : std::initializer_list<std::tuple<const char*, const char*, int>> {
+             { "Website", "https://chmaha.github.io/septima/", 100 },
+             { "Manual", "https://chmaha.github.io/septima/Septima-Manual.pdf", 100 },
+             { "Source code", "https://github.com/chmaha/septima", 128 },
+             { "Report a problem", "https://github.com/chmaha/septima/issues", 144 } })
+    {
+        links.push_back (std::make_unique<TextButton> (s, label, true));
+        auto& b = *links.back();
+        b.setBounds (x, 158, width, 40);
+        b.setTooltip (address);
+        b.onClick = [url = juce::URL (address)] { url.launchInDefaultBrowser(); };
+        addAndMakeVisible (b);
+        x += width + 8;
+    }
+}
+
+void About::open()
+{
+    setVisible (true);
+    toFront (false);
+    grabKeyboardFocus();
+}
+
+void About::paint (juce::Graphics& g)
+{
+    const auto& s = skin.get();
+    sheet (g, getLocalBounds(), s);
+    g.setColour (hex (s.edge));
+    for (const auto& b : links) g.drawRoundedRectangle (b->getBounds().toFloat().expanded (0.5f), 12.5f, 1);
+    for (int i = 0; i < 7; ++i)
+    {
+        juce::Path arc;
+        const float r = 52.0f - 5.5f * float (i), start = -0.75f * juce::MathConstants<float>::pi;
+        arc.addCentredArc (float (getWidth()) - 88, 84, r, r, 0, start, start + (4.1f - 0.32f * float (i)), true);
+        g.setColour (hex (s.hot).withMultipliedAlpha (1.0f - 0.11f * float (i)));
+        g.strokePath (arc, juce::PathStrokeType (2.6f, juce::PathStrokeType::curved, juce::PathStrokeType::rounded));
+    }
+    const auto line = [&] (const juce::String& text, int y, float size, juce::uint32 colour, int weight = 400) {
+        g.setColour (hex (colour));
+        g.setFont (Skin::font (size, weight));
+        g.drawText (text, 32, y, getWidth() - 64, int (size) + 8, juce::Justification::centredLeft, false);
+    };
+    line ("Septima", 24, 40, s.ink, 300);
+    line ("Version " JucePlugin_VersionString, 78, 16, s.ink);
+    line ("A free, open source reverb by chmaha", 104, 16, s.dim);
+    line ("Licence", 220, 15, s.ink, 500);
+    line (juce::String::fromUTF8 ("\xc2\xa9 2026 chmaha. Free software under the GNU General Public License,"), 242, 14, s.dim);
+    line ("version 3. You may share and change it. It comes with no warranty.", 262, 14, s.dim);
+    line ("Credits", 296, 15, s.ink, 500);
+    line ("Some preset values come from Miracle7 by Philip Schopen.", 318, 14, s.dim);
+    line ("Built with JUCE, CLAP, the Outfit typeface and Radix Colors.", 338, 14, s.dim);
+    line ("Not affiliated with or endorsed by Bricasti Design.", 366, 14, s.dim);
+    line ("VST is a registered trademark of Steinberg Media Technologies GmbH.", 386, 14, s.dim);
+}
+
+bool About::keyPressed (const juce::KeyPress& k)
+{
+    if (k != juce::KeyPress::escapeKey) return false;
+    if (onClose) onClose();
+    return true;
+}
+
 // Window
 
 void SeptimaEditor::Stage::paint (juce::Graphics& g)
@@ -817,8 +896,6 @@ void SeptimaEditor::Stage::paint (juce::Graphics& g)
     g.setColour (hex (s.track));
     g.fillRect (0, kStrip, kWidth, 1);
     g.setColour (hex (s.ink));
-    g.setFont (Skin::font (29));
-    g.drawText ("Septima", 32, 16, 200, 44, juce::Justification::centredLeft, false);
     g.setFont (Skin::font (16, 500));
     const int section = tab != nullptr ? *tab : int (SeptimaProcessor::reverbTab);
     if (section == SeptimaProcessor::reverbTab)
@@ -854,7 +931,7 @@ void SeptimaEditor::Stage::paint (juce::Graphics& g)
 }
 
 SeptimaEditor::SeptimaEditor (SeptimaProcessor& p)
-    : AudioProcessorEditor (p), processor (p), stage (skin), dial (p, skin), bar (p, skin), previous (skin, "<", false), next (skin, ">", false), compare (skin), algorithms (p, skin), tabs (p, skin), modes (p, skin), map (p, skin), duckMeter (skin, p.duckCut), compMeter (skin, p.compCut), colours (skin, -1), browser (p, skin), schemes (skin, [this] { recolour(); })
+    : AudioProcessorEditor (p), processor (p), stage (skin), dial (p, skin), bar (p, skin), previous (skin, "<", false), next (skin, ">", false), compare (skin), algorithms (p, skin), tabs (p, skin), modes (p, skin), map (p, skin), duckMeter (skin, p.duckCut), compMeter (skin, p.compCut), colours (skin, -1), browser (p, skin), schemes (skin, [this] { recolour(); }), title (skin), about (skin)
 {
     setLookAndFeel (&look);
     addAndMakeVisible (stage);
@@ -988,7 +1065,15 @@ SeptimaEditor::SeptimaEditor (SeptimaProcessor& p)
     tabs.onChange = [this] { showTab(); };
     stage.tab = &processor.tab;
 
-    for (auto* c : std::initializer_list<juce::Component*> { &bar, &previous, &next, &colours, &compare }) stage.addAndMakeVisible (c);
+    for (auto* c : std::initializer_list<juce::Component*> { &title, &bar, &previous, &next, &colours, &compare }) stage.addAndMakeVisible (c);
+    title.setBounds (24, 16, 122, 44);
+    title.setTooltip ("Version, links and licence");
+    title.onClick = [this] {
+        const bool was = about.isVisible();
+        closePanels();
+        if (! was) about.open();
+    };
+    about.onClose = [this] { closePanels(); };
     bar.setBounds (375, 14, 430, 48);
     previous.setBounds (375, 14, 48, 48);
     next.setBounds (757, 14, 48, 48);
@@ -1018,6 +1103,8 @@ SeptimaEditor::SeptimaEditor (SeptimaProcessor& p)
     browser.onClose = [this] { closePanels(); };
     stage.addChildComponent (browser);
     stage.addChildComponent (schemes);
+    stage.addChildComponent (about);
+    about.setTopLeftPosition (32, 68);
     browser.setBounds (240, 72, 700, 560);
     schemes.setTopLeftPosition (kWidth - 32 - schemes.getWidth(), 68);
 
@@ -1050,6 +1137,7 @@ void SeptimaEditor::closePanels()
 {
     browser.setVisible (false);
     schemes.setVisible (false);
+    about.setVisible (false);
 }
 
 void SeptimaEditor::step (int d)

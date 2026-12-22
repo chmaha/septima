@@ -210,6 +210,29 @@ int main (int argc, char** argv)
                 if (c->getTitle() == title || c->getName() == title) return c;
             return nullptr;
         };
+        {
+            auto* title = dynamic_cast<NameButton*> (find ("About Septima"));
+            About* about = nullptr;
+            for (auto* c : stage->getChildren())
+                if (auto* a = dynamic_cast<About*> (c)) about = a;
+            bool good = title != nullptr && about != nullptr && ! about->isVisible();
+            if (good)
+            {
+                title->onClick();
+                good = about->isVisible() && stage->getLocalBounds().contains (about->getBounds()) && about->getNumChildComponents() == 4;
+                shot (e, out.getChildFile ("about.png"));
+                const int scheme = e.skin.chosen();
+                e.skin.choose (0);
+                shot (e, out.getChildFile ("about-light.png"));
+                e.skin.choose (scheme);
+                about->keyPressed (juce::KeyPress (juce::KeyPress::escapeKey));
+                good = good && ! about->isVisible();
+                title->onClick();
+                title->onClick();
+                good = good && ! about->isVisible();
+            }
+            check (good, "the name opens the About panel, and Escape or a second click closes it");
+        }
         int stuck = 0, dragged = 0;
         const auto source = juce::Desktop::getInstance().getMainMouseSource();
         const auto at = [&] (juce::Component& c, juce::Point<float> from, juce::Point<float> now, bool moved, int clicks = 1) { return juce::MouseEvent (source, now, juce::ModifierKeys::leftButtonModifier, 0, 0, 0, 0, 0, &c, &c, juce::Time(), from, juce::Time(), clicks, moved); };
