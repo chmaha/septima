@@ -59,6 +59,8 @@ The plugins are then in `build-plugin/Septima_artefacts/Release`. On Linux, copy
 
 Septima is by chmaha. It is free software under the GNU General Public License, version 3 ([LICENSE](LICENSE)). Some preset values come from [Miracle7](https://github.com/pschopen/Miracle7) by Philip Schopen, also GPL-3.
 
+The reverb rests on published research, listed in [docs/SOURCES.md](docs/SOURCES.md).
+
 It is built with [JUCE](https://juce.com) and [clap-juce-extensions](https://github.com/free-audio/clap-juce-extensions), and uses the Outfit typeface. [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) lists their licences. VST is a registered trademark of Steinberg Media Technologies GmbH. Bricasti and M7 are names belonging to Bricasti Design, used here only to describe what Septima's controls follow.
 
 Claude generated some of this code.
