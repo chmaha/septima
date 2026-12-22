@@ -1,0 +1,50 @@
+@font-face { font-family: Outfit; src: url("../../assets/fonts/Outfit-Light.ttf"); font-weight: 300; }
+@font-face { font-family: Outfit; src: url("../../assets/fonts/Outfit-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: Outfit; src: url("../../assets/fonts/Outfit-Medium.ttf"); font-weight: 500; }
+
+@page {
+  size: A4;
+  margin: 21mm 19mm 20mm;
+  @bottom-left { content: "Septima manual"; font: 400 9pt Outfit; color: #60646c; }
+  @bottom-right { content: counter(page); font: 400 9pt Outfit; color: #60646c; }
+}
+@page front { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }
+
+html { font: 400 10.6pt/1.5 Outfit, sans-serif; color: #1c2024; }
+body { margin: 0; }
+p, ul, ol { margin: 0 0 2.8mm; }
+ul, ol { padding-left: 5.5mm; }
+li { margin-bottom: 1mm; }
+a { color: #3e63dd; text-decoration: none; }
+b, th { font-weight: 500; }
+code { font: 8.8pt "DejaVu Sans Mono", monospace; }
+h1, h2 { break-after: avoid; line-height: 1.15; }
+h1 { font-weight: 300; font-size: 27pt; letter-spacing: -.02em; margin: 11mm 0 4mm; }
+h1.fresh, h2.fresh { break-before: page; margin-top: 0; }
+h2 { font-weight: 500; font-size: 13.5pt; margin: 6.5mm 0 2mm; }
+
+/* Cover and contents */
+
+.front { page: front; width: 210mm; height: 297mm; box-sizing: border-box; padding: 44mm 20mm 0; position: relative; color: #edeef0; background: #11131f; }
+.front h1 { font-size: 68pt; margin: 0; }
+.front p { font-size: 15pt; line-height: 1.4; max-width: 135mm; margin: 5mm 0 18mm; color: #b0b4ba; }
+.front img { width: 170mm; border-radius: 2mm; border: .25mm solid #253974; }
+.front div { position: absolute; left: 20mm; bottom: 18mm; color: #b0b4ba; }
+.contents { break-before: page; }
+.contents h1 { margin-top: 0; }
+.contents ol { list-style: none; padding: 0; font-size: 12pt; }
+.contents li { margin-bottom: 2.6mm; }
+.contents a { color: #1c2024; }
+.contents a::after { content: leader(". ") target-counter(attr(href), page); color: #60646c; }
+
+/* Figures and tables */
+
+figure { margin: 3.5mm 0 4.5mm; break-inside: avoid; }
+figure.small { width: 80%; }
+figure img { display: block; width: 100%; border-radius: 1.6mm; }
+table { width: 100%; border-collapse: collapse; margin: 2mm 0 4.5mm; font-size: 9.8pt; line-height: 1.42; }
+th, td { text-align: left; vertical-align: top; padding: 1.6mm 3mm 1.6mm 0; border-bottom: .25mm solid #c1d0ff; }
+th { color: #3e63dd; }
+td:first-child { font-weight: 500; width: 25%; }
+table.ranged td:nth-child(2) { width: 25%; }
+tr, table { break-inside: avoid; }

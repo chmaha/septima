@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en" data-scheme="midnight">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Septima, an algorithmic reverb for stereo and surround</title>
+<meta name="description" content="Septima is a free, open source algorithmic reverb with 221 presets, three algorithms and surround up to 9.1.6. Its controls follow those of the Bricasti M7.">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/site.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="wide">
+    <a class="name" href="#">Septima</a>
+    <a class="section" href="#sound">Sound</a>
+    <a class="section" href="#presets">Presets</a>
+    <a class="section" href="#tools">Tools</a>
+    <a href="Septima-Manual.pdf">Manual</a>
+    <a href="#download">Download</a>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <div class="wide">
+    <div>
+      <h1>The knobs are the whole sound</h1>
+      <p>Septima is an algorithmic reverb whose controls follow those of the Bricasti M7. Its 221 presets hide nothing: each one is a set of knob positions you can read, change and save. It is free and open source, for stereo and surround.</p>
+      <div class="buttons"><a class="button" href="#download">Download</a><a class="button quiet" href="Septima-Manual.pdf">Read the manual</a></div>
+    </div>
+    <svg class="dial" viewBox="0 0 600 600" role="img" aria-label="The Septima dial: seven rings show the decay from low to high frequencies">
+        <path class="t" stroke-width="16" d="M102.0 498.0A280 280 0 1 1 498.0 498.0"/><path class="h" pathLength="1" stroke-width="16" d="M102.0 498.0A280 280 0 0 1 427.1 50.5"/>
+        <path class="t" stroke-width="7" d="M136.0 464.0A232 232 0 1 1 464.0 464.0"/><path class="h" pathLength="1" style="opacity:1.00;animation-delay:0.15s" stroke-width="7" d="M136.0 464.0A232 232 0 0 1 405.3 93.3"/>
+        <path class="t" stroke-width="7" d="M148.0 452.0A215 215 0 1 1 452.0 452.0"/><path class="h" pathLength="1" style="opacity:0.91;animation-delay:0.24s" stroke-width="7" d="M148.0 452.0A215 215 0 0 1 383.8 102.0"/>
+        <path class="t" stroke-width="7" d="M160.0 440.0A198 198 0 1 1 440.0 440.0"/><path class="h" pathLength="1" style="opacity:0.82;animation-delay:0.33s" stroke-width="7" d="M160.0 440.0A198 198 0 0 1 368.5 114.2"/>
+        <path class="t" stroke-width="7" d="M172.0 428.0A181 181 0 1 1 428.0 428.0"/><path class="h" pathLength="1" style="opacity:0.73;animation-delay:0.42s" stroke-width="7" d="M172.0 428.0A181 181 0 0 1 350.5 126.2"/>
+        <path class="t" stroke-width="7" d="M184.0 416.0A164 164 0 1 1 416.0 416.0"/><path class="h" pathLength="1" style="opacity:0.64;animation-delay:0.51s" stroke-width="7" d="M184.0 416.0A164 164 0 0 1 330.7 138.9"/>
+        <path class="t" stroke-width="7" d="M196.1 403.9A147 147 0 1 1 403.9 403.9"/><path class="h" pathLength="1" style="opacity:0.55;animation-delay:0.60s" stroke-width="7" d="M196.1 403.9A147 147 0 0 1 300.0 153.0"/>
+        <path class="t" stroke-width="7" d="M208.1 391.9A130 130 0 1 1 391.9 391.9"/><path class="h" pathLength="1" style="opacity:0.46;animation-delay:0.69s" stroke-width="7" d="M208.1 391.9A130 130 0 0 1 263.7 175.2"/>
+        <circle class="k" cx="427.1" cy="50.5" r="17"/>
+        <text x="300" y="322">2.20</text><text class="u" x="300" y="360">seconds</text>
+    </svg>
+  </div>
+  <div class="wide show">
+    <img class="window" id="window" src="img/midnight.webp" width="1770" height="1050" alt="The Septima window: a large Reverb time dial with four knobs on each side and a strip of finer controls below">
+    <div class="schemes" role="group" aria-label="Colour scheme">
+        <button value="porcelain" aria-pressed="false"><i style="background:#3e63dd"></i><i style="background:#ef5f00"></i>Porcelain</button>
+        <button value="lagoon" aria-pressed="false"><i style="background:#0d9b8a"></i><i style="background:#e54d2e"></i>Lagoon</button>
+        <button value="linen" aria-pressed="false"><i style="background:#978365"></i><i style="background:#3e63dd"></i>Linen</button>
+        <button value="blossom" aria-pressed="false"><i style="background:#ab4aba"></i><i style="background:#12a594"></i>Blossom</button>
+        <button value="terracotta" aria-pressed="false"><i style="background:#e54d2e"></i><i style="background:#0090ff"></i>Terracotta</button>
+        <button value="midnight" aria-pressed="true"><i style="background:#9eb1ff"></i><i style="background:#ffc53d"></i>Midnight</button>
+        <button value="ember" aria-pressed="false"><i style="background:#f76b15"></i><i style="background:#7ce2fe"></i>Ember</button>
+        <button value="fjord" aria-pressed="false"><i style="background:#12a594"></i><i style="background:#e54d2e"></i>Fjord</button>
+        <button value="velvet" aria-pressed="false"><i style="background:#b658c4"></i><i style="background:#86ead4"></i>Velvet</button>
+        <button value="brass" aria-pressed="false"><i style="background:#978365"></i><i style="background:#00a2c7"></i>Brass</button>
+    </div>
+  </div>
+</div>
+
+<section id="sound" class="panel">
+  <div class="wide">
+    <div class="intro">
+      <h2>Three algorithms, one set of rules each</h2>
+      <p>The presets were matched to measurements of the hardware, but none of them carries data of its own. One set of rules per algorithm turns the knobs into sound, so the settings between two presets are as real as the presets.</p>
+    </div>
+    <dl class="choices">
+      <div><dt>V1</dt><dd>Halls, plates, rooms, chambers, ambiences and spaces with a steady, dense tail.</dd></div>
+      <div><dt>V2</dt><dd>The moving versions. The tail keeps changing as it fades, and the pitch of a held note stays put.</dd></div>
+      <div><dt>NonLin</dt><dd>Gated reverb. It builds up, holds and stops, and Size sets how long it lasts.</dd></div>
+    </dl>
+    <table class="proof">
+      <thead><tr><th>How close the tail is to smooth, fading noise</th><th>V1</th><th>V2</th><th>Ideal</th></tr></thead>
+      <tbody>
+        <tr><th>Ringing<span>How uneven the spectrum is. Higher sounds metallic.</span></th><td>5.7 dB</td><td>5.6 dB</td><td>5.6 dB</td></tr>
+        <tr><th>Repeats<span>The strongest repeat in the tail. Higher sounds like flutter.</span></th><td>6.9&nbsp;%</td><td>5.9&nbsp;%</td><td>5.4–5.9&nbsp;%</td></tr>
+        <tr><th>Density<span>Echo density after 10 ms. Lower sounds grainy.</span></th><td>93&nbsp;%</td><td>95&nbsp;%</td><td>100&nbsp;%</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Measured on 53 V1 and V2 presets with a reverb time of 1.4 seconds or longer, beside noise that fades at the same rate.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wide">
+    <div class="intro"><h2>What is behind the dial</h2></div>
+    <div class="facts">
+      <div><h3>Seven rings you can read</h3><p>The rings inside the dial show how long each part of the spectrum lasts, from lows on the outside to highs in the middle.</p></div>
+      <div><h3>64 delay lines per stereo pair</h3><p>Echoes scatter into more echoes on every pass, so the tail thickens as it goes.</p></div>
+      <div><h3>Decay by frequency</h3><p>Each line has a ten-octave decay filter. Lows and highs get their own decay times and crossover points.</p></div>
+      <div><h3>Movement without wobble</h3><p>Septima changes how its lines mix, not how long they are. The tail stays alive and in tune.</p></div>
+      <div><h3>Turn anything while it plays</h3><p>A running reverb glides to its new settings, so you can shape the tail by ear.</p></div>
+      <div><h3>Light on the processor</h3><p>V1 and V2 use about 4&nbsp;% of one core in stereo at 48 kHz on our test machine, and NonLin about 8&nbsp;%.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="presets" class="panel">
+  <div class="wide">
+    <div class="intro">
+      <h2>221 presets, and room for yours</h2>
+      <p>Search by name or browse by kind. Mix, output, EQ, dynamics and surround stay where you set them when you change preset, so you can compare spaces fairly.</p>
+    </div>
+    <img class="window" src="img/browser.webp" width="1770" height="1050" alt="The preset browser with its search field, sections and list of halls" loading="lazy">
+    <p class="note">15 ambiences, 22 chambers, 32 halls, 24 plates, 36 rooms and 18 spaces for V1. 14 halls, 14 plates, 22 rooms and 20 spaces for V2. 4 nonlinear.</p>
+  </div>
+</section>
+
+<section id="tools">
+  <div class="wide">
+    <div class="intro">
+      <h2>Fit the reverb to the mix</h2>
+      <p>EQ, ducking and compression work on the reverb only. Your dry sound stays as it was.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Tools">
+      <button role="tab" id="tab-eq" aria-controls="page-eq" aria-selected="true">EQ</button>
+      <button role="tab" id="tab-dynamics" aria-controls="page-dynamics" aria-selected="false" tabindex="-1">Dynamics</button>
+      <button role="tab" id="tab-surround" aria-controls="page-surround" aria-selected="false" tabindex="-1">Surround</button>
+    </div>
+    <div role="tabpanel" id="page-eq" aria-labelledby="tab-eq"><img class="window" src="img/eq.webp" width="2360" height="350" alt="The EQ controls" loading="lazy"><p>Low cut, three bands and high cut. The low and high bands can be shelves or bells. Turning a knob switches its band on.</p></div>
+    <div role="tabpanel" id="page-dynamics" aria-labelledby="tab-dynamics" hidden><img class="window" src="img/dynamics.webp" width="2360" height="350" alt="The ducker and compressor controls" loading="lazy"><p>The ducker lowers the reverb while the source plays, from its own input or a sidechain. It can leave the early reflections alone and duck only the tail. The compressor evens out what is left.</p></div>
+    <div role="tabpanel" id="page-surround" aria-labelledby="tab-surround" hidden><img class="window" src="img/surround.webp" width="2360" height="350" alt="The surround controls with a 7.1.4 speaker map" loading="lazy"><p>From LCR to 9.1.6, every speaker pair has a reverb of its own. Eight modes decide how sound travels between them, and each row of speakers has its own trim, delay and width.</p></div>
+  </div>
+</section>
+
+<section id="download" class="panel">
+  <div class="wide">
+    <div class="intro">
+      <h2>Download</h2>
+      <p><span id="version">The first release, 0.9.0, is on its way.</span> Septima is free software under the GNU GPL, version 3, and the <a href="https://github.com/chmaha/septima">source is on GitHub</a>. The <a href="Septima-Manual.pdf">manual</a> covers installation and every control.</p>
+    </div>
+    <div class="systems">
+      <div><h3>Linux</h3><p>VST3 and CLAP, for x86-64 processors with AVX2. Unpack it and run <code>./install.sh</code> in the folder.</p><a class="button" data-asset="linux-x86_64.tar.gz" aria-disabled="true">Coming soon</a></div>
+      <div><h3>Windows</h3><p>VST3 and CLAP, for 64-bit Windows and processors with AVX2. The installer is not signed: if Windows warns you, choose More info, then Run anyway.</p><a class="button" data-asset="windows-x64.exe" aria-disabled="true">Coming soon</a></div>
+      <div><h3>macOS</h3><p>VST3, CLAP and Audio Unit, for Apple silicon and Intel, macOS 10.15 or later. The installer is not signed: if macOS blocks it, open System Settings, go to Privacy &amp; Security and choose Open Anyway.</p><a class="button" data-asset="macos.pkg" aria-disabled="true">Coming soon</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wide">
+    <p>Septima is by chmaha. Some preset values come from <a href="https://github.com/pschopen/Miracle7">Miracle7</a> by Philip Schopen. Built with JUCE and clap-juce-extensions, and set in Outfit. Claude generated some of this code.</p>
+    <p>Septima is not affiliated with or endorsed by Bricasti Design. Bricasti and M7 are names belonging to Bricasti Design, used here only to describe what Septima's controls follow. VST is a registered trademark of Steinberg Media Technologies GmbH.</p>
+  </div>
+</footer>
+</body>
+</html>

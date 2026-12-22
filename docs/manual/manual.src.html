@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Septima manual</title>
+<meta name="author" content="chmaha">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+<section class="front">
+  <h1>Septima</h1>
+  <p>An algorithmic reverb for stereo and surround, where the knobs are the whole sound.</p>
+  <img src="../img/midnight.webp" alt="The Septima window">
+  <div>Manual for version @VERSION@</div>
+</section>
+
+<section class="contents">
+  <h1>Contents</h1>
+  <ol>
+    <li><a href="#start">Getting started</a></li>
+    <li><a href="#window">The window</a></li>
+    <li><a href="#algorithms">Algorithms</a></li>
+    <li><a href="#main">Main controls</a></li>
+    <li><a href="#fine">Reverb page</a></li>
+    <li><a href="#eq">EQ page</a></li>
+    <li><a href="#dynamics">Dynamics page</a></li>
+    <li><a href="#surround">Surround page</a></li>
+    <li><a href="#presets">Presets</a></li>
+    <li><a href="#help">If something is not right</a></li>
+    <li><a href="#licence">Credits and licence</a></li>
+  </ol>
+</section>
+
+<h1 id="start" class="fresh">Getting started</h1>
+<p>Septima is a VST3 and CLAP plugin for Linux, Windows and macOS, and an Audio Unit on macOS. Download the installer for your system from <a href="https://chmaha.github.io/septima/">chmaha.github.io/septima</a>.</p>
+<h2>Install</h2>
+<table>
+  <tr><th>System</th><th>What to do</th></tr>
+  <tr><td>Linux</td><td>Unpack <code>Septima-@VERSION@-linux-x86_64.tar.gz</code> and run <code>./install.sh</code> in the folder. Add <code>--system</code> with sudo to install for every user.</td></tr>
+  <tr><td>Windows</td><td>Run <code>Septima-@VERSION@-windows-x64.exe</code>. It is not signed: if Windows warns you, choose <b>More info</b>, then <b>Run anyway</b>.</td></tr>
+  <tr><td>macOS</td><td>Open <code>Septima-@VERSION@-macos.pkg</code>. It is not signed: if macOS blocks it, open System Settings, go to Privacy &amp; Security and choose <b>Open Anyway</b>.</td></tr>
+</table>
+<p>Linux and Windows need a 64-bit Intel or AMD processor with AVX2, which covers most made since 2013. The Mac version runs on Apple silicon and Intel with macOS 10.15 or later.</p>
+<table>
+  <tr><th>System</th><th>Plugin folders</th></tr>
+  <tr><td>Linux</td><td><code>~/.vst3</code> and <code>~/.clap</code></td></tr>
+  <tr><td>Windows</td><td><code>VST3</code> and <code>CLAP</code> in <code>C:\Program Files\Common Files</code></td></tr>
+  <tr><td>macOS</td><td><code>VST3</code>, <code>CLAP</code> and <code>Components</code> in <code>/Library/Audio/Plug-Ins</code></td></tr>
+</table>
+<h2>Remove</h2>
+<p>On Linux, run <code>./install.sh --uninstall</code>. On Windows, use Settings, Apps. On macOS, delete Septima from the three plugin folders. Presets you have saved are kept.</p>
+<h2>First sound</h2>
+<ol>
+  <li>Put Septima on a track, or on a send with <b>Mix</b> at 100&nbsp;%.</li>
+  <li>Click the preset name at the top and choose one. You can try presets while the music plays.</li>
+  <li>Turn the large dial to set <b>Reverb time</b>, then set <b>Early</b> and <b>Reverb</b> for distance and <b>Mix</b> for amount.</li>
+</ol>
+
+<h1 id="window" class="fresh">The window</h1>
+<figure><img src="../img/midnight.webp" alt="The main window"></figure>
+<p>The top row holds the presets and the algorithm. The dial and the eight knobs beside it are the main controls. The strip below has four pages, chosen at its left: Reverb, EQ, Dynamics and Surround.</p>
+<table>
+  <tr><th>Part</th><th>What it does</th></tr>
+  <tr><td>Preset name</td><td>Opens the preset browser. The arrows step to the previous and next preset. The word <b>edited</b> appears once a setting differs from the preset.</td></tr>
+  <tr><td>V1, V2, NonLin</td><td>Chooses the algorithm and keeps every other setting.</td></tr>
+  <tr><td>The dial</td><td>Sets the reverb time. Its seven rings show how long each part of the spectrum lasts, from lows on the outside to highs in the middle. Point at a ring to read it.</td></tr>
+  <tr><td>Two coloured dots</td><td>Opens ten colour schemes, five light and five dark. Your choice is remembered.</td></tr>
+  <tr><td>A / B</td><td>Switches between two versions of the sound.</td></tr>
+  <tr><td>Bottom right corner</td><td>Drag it to resize the window.</td></tr>
+</table>
+<h2 class="fresh">Working the knobs</h2>
+<table>
+  <tr><th>To do this</th><th>Do this</th></tr>
+  <tr><td>Change a value</td><td>Drag up or down, or use the mouse wheel. Hold Shift while dragging for fine changes. Hold Ctrl, or Cmd on a Mac, with the wheel for larger steps.</td></tr>
+  <tr><td>Type a value</td><td>Click the number, type and press Return. <code>1.5k</code> works for frequencies.</td></tr>
+  <tr><td>Go back</td><td>Double-click a knob. Reverb controls return to the preset's value, the others to their default.</td></tr>
+  <tr><td>Use the keyboard</td><td>Arrow keys make small steps, Page Up and Page Down larger ones, and Return lets you type.</td></tr>
+</table>
+
+<h1 id="algorithms">Algorithms</h1>
+<p>Septima's controls follow those of the Bricasti M7, and its presets were matched to measurements of the hardware. The presets are only knob positions. Everything you hear comes from the settings on screen, through one set of rules per algorithm.</p>
+<table>
+  <tr><th>Algorithm</th><th>Character</th></tr>
+  <tr><td>V1</td><td>A dense tail that stays steady as it fades.</td></tr>
+  <tr><td>V2</td><td>A tail that keeps changing as it fades. The changes are in how the delay lines mix, not in their length, so held notes stay in tune.</td></tr>
+  <tr><td>NonLin</td><td>Gated reverb that builds up, holds and stops. Size sets how long it lasts.</td></tr>
+</table>
+<p>In NonLin, only Size, Rolloff, Early, Reverb, Early Select, Early Rolloff, Mix and Output work on the main window and the Reverb page. The other knobs are dimmed and keep their values. The EQ, Dynamics and Surround pages work as usual.</p>
+
+<h1 id="main" class="fresh">Main controls</h1>
+<table class="ranged">
+  <tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+  <tr><td>Reverb time</td><td>0.1 to 30 s</td><td>How long the middle of the spectrum takes to fade by 60 dB.</td></tr>
+  <tr><td>Pre delay</td><td>0 to 500 ms</td><td>Time before the tail starts. A little keeps a voice clear of its reverb.</td></tr>
+  <tr><td>Size</td><td>Small to Large, 0 to 30</td><td>The size of the space. Small sizes build up quickly.</td></tr>
+  <tr><td>Modulation</td><td>Off, Low to High</td><td>How much the tail moves. V2 moves far more than V1 at the same setting.</td></tr>
+  <tr><td>Rolloff</td><td>80 Hz to 28 kHz</td><td>Softens the highs of the reverb. Lower is darker.</td></tr>
+  <tr><td>Early</td><td>0 to 20</td><td>Level of the early reflections, which place the source in the room.</td></tr>
+  <tr><td>Reverb</td><td>0 to 20</td><td>Level of the tail. More tail and fewer early reflections sound further away.</td></tr>
+  <tr><td>Mix</td><td>0 to 100 %</td><td>Dry to wet. Use 100&nbsp;% on a send.</td></tr>
+  <tr><td>Output</td><td>&minus;24 to +12 dB</td><td>Level of dry and reverb together.</td></tr>
+</table>
+
+<h1 id="fine" class="fresh">Reverb page</h1>
+<table class="ranged">
+  <tr><th>Texture</th><th>Range</th><th>What it does</th></tr>
+  <tr><td>Diffusion</td><td>Low to High, 0 to 10</td><td>How much the sound is smeared as it enters the tail. Higher suits drums.</td></tr>
+  <tr><td>Density</td><td>Low to High, 0 to 10</td><td>How the tail thickens as it builds up.</td></tr>
+</table>
+<table class="ranged">
+  <tr><th>Early</th><th>Range</th><th>What it does</th></tr>
+  <tr><td>Select</td><td>0 to 31</td><td>Chooses the balance of early reflections. Neighbouring numbers sound alike.</td></tr>
+  <tr><td>Rolloff</td><td>80 Hz to 20 kHz</td><td>Softens the highs of the early reflections alone.</td></tr>
+</table>
+<table class="ranged">
+  <tr><th>Decay by frequency</th><th>Range</th><th>What it does</th></tr>
+  <tr><td>LF RT mult</td><td>&times; 0.2 to &times; 4</td><td>Decay time of the lows, as a multiple of the reverb time.</td></tr>
+  <tr><td>LF xover</td><td>80 Hz to 4.8 kHz</td><td>Where the lows begin.</td></tr>
+  <tr><td>HF RT mult</td><td>&times; 0.2 to &times; 1</td><td>Decay time of the highs, as a multiple of the reverb time.</td></tr>
+  <tr><td>HF xover</td><td>200 Hz to 16 kHz</td><td>Where the highs begin.</td></tr>
+  <tr><td>VLF cut</td><td>Off, &minus;20 to 0 dB</td><td>Level of the very lowest frequencies in the reverb.</td></tr>
+</table>
+<table class="ranged">
+  <tr><th>Delay</th><th>Range</th><th>What it does</th></tr>
+  <tr><td>Time</td><td>100 ms to 1 s</td><td>Time of a delayed echo that feeds the tail.</td></tr>
+  <tr><td>Level</td><td>Off, &minus;20 to &minus;6 dB</td><td>Level of the echo.</td></tr>
+  <tr><td>Modulation</td><td>Low to High, 0 to 10</td><td>How much the echo moves.</td></tr>
+</table>
+
+<h1 id="eq" class="fresh">EQ page</h1>
+<figure><img src="../img/eq.webp" alt="The EQ page"></figure>
+<p>The EQ shapes the reverb and leaves the dry sound alone. The switch at the left turns the whole EQ on or off, and every band has a switch of its own. Turning a band's knob switches on that band and the EQ.</p>
+<table class="ranged">
+  <tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+  <tr><td>Lo cut, Hi cut</td><td>20 Hz to 20 kHz</td><td>Remove what is below or above the frequency.</td></tr>
+  <tr><td>Low, Mid, High</td><td></td><td>Three bands. The small switch makes Low and High a shelf or a bell.</td></tr>
+  <tr><td>Gain</td><td>&minus;18 to +18 dB</td><td>How much the band lifts or cuts.</td></tr>
+  <tr><td>Freq</td><td>20 Hz to 20 kHz</td><td>Where the band works.</td></tr>
+  <tr><td>Q</td><td>0.1 to 10</td><td>How narrow the band is. Higher is narrower.</td></tr>
+</table>
+
+<h1 id="dynamics" class="fresh">Dynamics page</h1>
+<figure><img src="../img/dynamics.webp" alt="The Dynamics page"></figure>
+<p>The ducker turns the reverb down while the source plays and lets it back up in the gaps. The compressor comes after the EQ and evens out the reverb itself. Neither touches the dry sound. The <b>Cut</b> meters show how much each is turning down.</p>
+<table class="ranged">
+  <tr><th>Ducker</th><th>Range</th><th>What it does</th></tr>
+  <tr><td>Tail only, All</td><td></td><td>Duck the tail alone, or the early reflections too.</td></tr>
+  <tr><td>Sidechain</td><td>Off or on</td><td>Listen to the plugin's sidechain input instead of its own. Send another track there in your host.</td></tr>
+  <tr><td>Threshold</td><td>&minus;60 to 0 dB</td><td>Level at which ducking starts.</td></tr>
+  <tr><td>Ratio</td><td>1 : 1 to 20 : 1</td><td>How strongly it ducks.</td></tr>
+  <tr><td>Attack</td><td>0.1 to 100 ms</td><td>How quickly it turns down.</td></tr>
+  <tr><td>Release</td><td>10 ms to 2 s</td><td>How quickly the reverb returns.</td></tr>
+  <tr><td>Trim</td><td>&minus;24 to +24 dB</td><td>Level of the signal the ducker listens to.</td></tr>
+</table>
+<p>The compressor has the same Threshold, Ratio, Attack and Release, and a <b>Makeup</b> gain from &minus;12 to +24 dB.</p>
+
+<h1 id="surround" class="fresh">Surround page</h1>
+<figure><img src="../img/surround.webp" alt="The Surround page on a 7.1.4 track"></figure>
+<p>Put Septima on a track with more than two channels, from LCR up to 9.1.6, and your speakers appear on the map. Every speaker pair has a reverb of its own, and so does the centre. The LFE passes through dry. The input can be mono, stereo or the full layout.</p>
+<p>More speakers need more processing: 9.1.6 runs eight reverbs.</p>
+<h2>Speakers</h2>
+<p>Click a speaker to choose its row: front, centre, wide, side, rear or height. These knobs then set the reverb of that row.</p>
+<table class="ranged">
+  <tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+  <tr><td>Trim</td><td>Off, up to +12 dB</td><td>Level of the reverb in this row.</td></tr>
+  <tr><td>Delay</td><td>0 to 50 ms</td><td>Holds this row's reverb back.</td></tr>
+  <tr><td>Width</td><td>0 to 200 %</td><td>From mono to extra wide.</td></tr>
+</table>
+<h2>Between speakers</h2>
+<p><b>Crossfeed</b> (off, up to +3 dB) sets how much of the sound in one pair of speakers reaches the reverbs of the others, and <b>Delay</b> (0 to 100 ms) how much later. The menu above the map decides which speakers it reaches.</p>
+<table>
+  <tr><th>Mode</th><th>How sound travels</th></tr>
+  <tr><td>Full Surround</td><td>From every pair to every other pair, at the same level.</td></tr>
+  <tr><td>True-Stereo Planes</td><td>Each pair keeps to itself.</td></tr>
+  <tr><td>True-Stereo Planes + LCR</td><td>As above, with the centre and front feeding each other.</td></tr>
+  <tr><td>All Except L/R</td><td>Between speakers on the same side of the room. The left and right sides do not feed each other this way.</td></tr>
+  <tr><td>Clustered Natural</td><td>To every pair, with less reaching those further away.</td></tr>
+  <tr><td>Clustered Strong</td><td>The same, falling off twice as fast.</td></tr>
+  <tr><td>Clustered Localise</td><td>Only to neighbouring pairs.</td></tr>
+  <tr><td>Propagation Off</td><td>No crossfeed.</td></tr>
+</table>
+<table>
+  <tr><th>Switch</th><th>What it does</th></tr>
+  <tr><td>Crossfeed to centre</td><td>Lets sound from other speakers reach the centre's reverb.</td></tr>
+  <tr><td>Mono to centre</td><td>Sends a mono input to the centre speaker instead of left and right.</td></tr>
+  <tr><td>Swap side and rear</td><td>Treats the side speakers as rear and the rear as side, for hosts that order them the other way.</td></tr>
+</table>
+
+<h1 id="presets">Presets</h1>
+<figure class="small"><img src="../img/browser.webp" alt="The preset browser"></figure>
+<p>Click the preset name to open the browser. Choose a section at the left, or type part of a name in the search field and press Return to load the first match.</p>
+<table>
+  <tr><th>Algorithm</th><th>Presets</th></tr>
+  <tr><td>V1</td><td>15 Ambiences, 22 Chambers, 32 Halls, 24 Plates, 36 Rooms, 18 Spaces</td></tr>
+  <tr><td>V2</td><td>14 Moving Halls, 14 Moving Plates, 22 Moving Rooms, 20 Moving Spaces</td></tr>
+  <tr><td>NonLin</td><td>4 Nonlinear</td></tr>
+</table>
+<h2>Save your own</h2>
+<p>Type a name at the bottom of the browser and press <b>Save</b>. It appears under <b>My presets</b>. To remove one, load it and press <b>Delete</b> twice.</p>
+<p>A preset holds the algorithm and the reverb controls. Mix, Output, EQ, dynamics and surround stay as you set them when you change preset. Your project saves everything.</p>
+<p>Your presets are in one file, <code>Presets.tsv</code>. Copy it to move them to another computer.</p>
+<table>
+  <tr><th>System</th><th>Folder</th></tr>
+  <tr><td>Linux</td><td><code>~/.config/Septima</code></td></tr>
+  <tr><td>Windows</td><td><code>%APPDATA%\Septima</code></td></tr>
+  <tr><td>macOS</td><td><code>~/Library/Septima</code></td></tr>
+</table>
+
+<h1 id="help">If something is not right</h1>
+<table>
+  <tr><th>What happens</th><th>What to try</th></tr>
+  <tr><td>The host does not list Septima</td><td>Rescan plugins, and check that the host looks in the folders under <a href="#start">Getting started</a>. On Linux and Windows, check that your processor has AVX2.</td></tr>
+  <tr><td>The dry sound doubles on a send</td><td>Set <b>Mix</b> to 100&nbsp;%.</td></tr>
+  <tr><td>Some knobs are dimmed</td><td>NonLin does not use them. Choose V1 or V2.</td></tr>
+  <tr><td>The Surround page has no speakers</td><td>Give the track more than two channels.</td></tr>
+  <tr><td>Side and rear are the wrong way round</td><td>Switch on <b>Swap side and rear</b>.</td></tr>
+  <tr><td>The ducker ignores the sidechain</td><td>Switch on <b>Sidechain</b> and send a track to Septima's sidechain input in the host.</td></tr>
+</table>
+<p>Report a problem at <a href="https://github.com/chmaha/septima/issues">github.com/chmaha/septima/issues</a>. Say which system, host and Septima version you use.</p>
+
+<h1 id="licence">Credits and licence</h1>
+<p>Septima is by chmaha. It is free software under the GNU General Public License, version 3. The source is at <a href="https://github.com/chmaha/septima">github.com/chmaha/septima</a>.</p>
+<p>Some preset values come from <a href="https://github.com/pschopen/Miracle7">Miracle7</a> by Philip Schopen, also under the GPL, version 3. Septima is built with JUCE and clap-juce-extensions, and uses the Outfit typeface under the SIL Open Font License. Claude generated some of this code.</p>
+<p>Septima is not affiliated with or endorsed by Bricasti Design. Bricasti and M7 are names belonging to Bricasti Design, used here only to describe what Septima's controls follow. VST is a registered trademark of Steinberg Media Technologies GmbH.</p>
+</body>
+</html>
