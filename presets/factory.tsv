@@ -1,0 +1,222 @@
+section	name	algorithm	reverbTime	size	preDelayMs	diffusion	density	modulation	rolloffHz	hfMultiply	hfCrossoverHz	lfMultiply	lfCrossoverHz	vlfCutDb	earlyMix	reverbMix	earlyRolloffHz	earlySelect	delayMs	delayDb
+Ambiences	Large Ambience	v1	0.8	15	10	3	3	-1	6000	0.85	3600	0.9	800	-10	20	10	10400	12	252	-21
+Ambiences	Medium Ambience	v1	0.65	8	2	3	3	-1	6000	0.85	3600	0.9	800	-10	20	10	10400	7	252	-21
+Ambiences	Small Ambience	v1	0.45	4	0	3	3	-1	6000	0.9	3600	0.9	800	-10	20	13	10400	1	252	-21
+Ambiences	Large Dark Ambience	v1	1	15	10	2	3	-1	3200	0.8	2800	1.05	560	-10	20	13	5600	9	252	-21
+Ambiences	Medium Dark Ambience	v1	0.9	8	2	2	3	-1	3200	0.8	2800	1.05	560	-10	20	13	3600	5	252	-21
+Ambiences	Small Dark Ambience	v1	0.5	3	0	2	3	-1	2800	0.8	2400	1.05	560	-10	20	13	3600	1	252	-21
+Ambiences	Large Bright Ambience	v1	0.95	15	10	3	1	-1	8000	0.8	5600	0.85	800	-15	20	12	15200	12	252	-21
+Ambiences	Medium Bright Ambience	v1	0.75	8	2	3	1	-1	8000	0.8	5600	0.85	800	-15	20	12	15200	7	252	-21
+Ambiences	Small Bright Ambience	v1	0.4	4	0	3	1	-1	8000	0.8	5600	0.85	800	-11	20	13	15200	3	252	-21
+Ambiences	Deep Ambience	v1	1	24	20	3	1	-1	5600	0.8	4000	0.95	800	-10	20	15	10400	19	252	-21
+Ambiences	Long Ambience	v1	1.15	25	10	2	1	-1	5600	0.8	3600	1.05	800	-15	20	10	10400	19	252	-21
+Ambiences	Clear Ambience	v1	0.7	15	6	2	0	-1	6400	0.8	4800	0.9	1000	-20	20	13	11200	9	252	-21
+Ambiences	Heavy Ambience	v1	0.55	7	6	0	2	-1	7200	0.85	3600	1.1	240	-2	20	16	9600	5	252	-21
+Ambiences	Extra Bass Ambience	v1	1.25	30	0	3	4	-1	200	0.5	320	1	1000	-0	20	20	200	19	252	-21
+Ambiences	Percussion Ambience	v1	0.5	3	0	10	7	-1	8000	0.8	2400	0.95	2400	-6	20	9	22000	6	252	-21
+Chambers	Large Chamber	v1	1.4	5	10	5	3	1	6400	0.8	4000	0.95	720	-15	20	20	10000	6	252	-21
+Chambers	Medium Chamber	v1	1.25	3	4	5	3	1	6400	0.8	4800	0.9	800	-12	20	20	10000	5	252	-21
+Chambers	Small Chamber	v1	1	2	0	5	3	-1	6400	0.8	4800	0.95	720	-12	20	20	10000	5	252	-21
+Chambers	Large Dark Chamber	v1	1.5	5	0	6	3	1	4800	0.75	4800	0.9	1000	-10	20	18	8800	9	252	-21
+Chambers	Small Dark Chamber	v1	1.2	3	0	6	3	-1	5600	0.75	4800	0.9	1000	-8	20	18	8800	9	252	-21
+Chambers	Large Bright Chamber	v1	1.6	5	10	6	4	1	8000	0.85	4800	0.9	800	-12	20	20	14400	6	252	-21
+Chambers	Small Bright Chamber	v1	1	3	0	6	2	-1	12000	0.7	6400	0.75	1000	-15	20	18	12000	9	252	-21
+Chambers	Kick Chamber	v1	0.7	10	0	5	10	7	5600	0.9	4800	1	640	-6	20	20	14000	3	252	-21
+Chambers	Snare Chamber	v1	1.2	3	10	4	7	2	5600	0.9	4800	0.9	800	-19	20	20	9600	5	252	-21
+Chambers	Vocal Chamber	v1	1.6	3	0	7	4	2	8000	0.75	5600	0.75	800	-10	20	20	10400	9	252	-21
+Chambers	Hollywood Chamber A	v1	2.2	15	20	5	4	1	6400	0.8	5600	1.05	800	-14	15	20	12000	7	252	-21
+Chambers	Digital Chamber	v1	1.9	9	20	5	7	5	6000	0.8	3200	1	800	-10	18	20	10400	6	252	-21
+Chambers	Old Chamber	v1	2.4	5	0	5	4	3	6400	0.7	3200	1.25	560	-9	10	20	8000	9	252	-21
+Chambers	Deep Chamber	v1	1.9	8	0	7	4	-1	6400	0.7	4000	1	1000	-10	16	20	10400	9	252	-21
+Chambers	Ambient Chamber A	v1	1.65	20	0	7	4	3	7600	0.75	5600	0.9	1000	-11	14	20	12000	5	252	-21
+Chambers	Ambient Chamber B	v1	1.5	15	0	7	4	2	6000	0.75	4800	0.9	1000	-8	16	20	10400	8	252	-21
+Chambers	Evening Chamber	v1	2.15	3	20	2	7	-1	7200	1	3600	0.6	360	-20	18	20	6000	7	252	-21
+Chambers	Hollywood Chamber B	v1	2.2	15	20	4	5	1	6000	0.8	4800	0.95	480	-17	15	20	12000	7	252	-21
+Chambers	Stone Chamber	v1	1.7	8	10	4	5	1	5200	0.8	3200	0.9	280	-10	19	20	14000	12	236	-10
+Chambers	Tiled Chamber	v1	1.7	6	10	6	3	-1	7200	0.9	3200	0.85	1000	-13	20	19	10800	15	260	-15
+Chambers	Fat Chamber	v1	1.6	6	10	3	7	1	5600	0.8	2000	1.35	480	-0	20	18	12000	12	140	-12
+Chambers	Echo Chamber	v1	1.9	10	10	4	5	3	6400	0.8	2400	1	480	-10	19	20	12000	12	348	-8
+Halls	Large Hall	v1	2.2	28	10	7	2	4	5200	0.75	3200	1.2	800	-12	7	20	10800	13	252	-21
+Halls	Medium Hall	v1	1.8	23	24	6	3	4	6000	0.75	3600	1.2	800	-10	10	20	8800	17	252	-21
+Halls	Small Hall	v1	1.4	6	0	5	5	2	5600	0.75	3600	1.05	800	-10	16	20	8000	6	252	-21
+Halls	Large Near Hall	v1	2.2	20	10	7	2	4	6000	0.75	3200	1.1	720	-11	20	20	10400	14	252	-21
+Halls	Medium Near Hall	v1	1.8	20	24	6	3	4	6000	0.75	3600	1.1	800	-10	18	20	15600	17	252	-21
+Halls	Small Near Hall	v1	1.4	6	0	5	5	2	5600	0.75	3600	1.05	800	-7	20	16	9600	7	252	-21
+Halls	Large Dark Hall	v1	2.15	20	0	6	5	-1	4800	0.75	2800	1.15	720	-5	14	20	5200	6	252	-21
+Halls	Large Deep Hall	v1	2.15	25	40	7	5	1	5200	0.85	4000	1.05	720	-10	5	20	7200	17	252	-21
+Halls	Medium Deep Hall	v1	1.8	15	20	7	4	1	5600	0.75	4000	1.05	800	-5	6	20	9600	17	252	-21
+Halls	Concert Hall	v1	2.2	20	18	5	1	6	5200	0.75	3200	1.2	560	-10	20	20	17200	19	252	-21
+Halls	Golden Hall	v1	1.8	23	30	3	1	4	6000	0.7	6400	1.25	480	-0	20	20	15200	19	252	-21
+Halls	Scoring Hall	v1	2.6	20	20	3	2	5	5600	0.7	3600	1.2	1000	-14	19	20	22000	19	252	-21
+Halls	Dense Hall	v1	2	18	10	5	6	9	5600	0.75	2800	1.3	160	-3	20	20	12400	18	252	-21
+Halls	Clear Hall	v1	2.2	10	0	5	1	-1	6800	0.6	4800	1	400	-4	20	20	11200	9	252	-21
+Halls	Brass Hall	v1	2	15	20	5	5	2	8400	0.7	4800	1	800	-11	20	18	13600	19	252	-21
+Halls	Amsterdam Hall	v1	2.3	12	0	7	4	0	6800	0.65	3600	1.1	640	-6	18	20	14000	15	252	-21
+Halls	Berlin Hall	v1	2.5	7	0	6	3	0	6400	0.6	3200	1.2	320	-6	20	18	18000	10	252	-21
+Halls	Boston Hall A	v1	2.1	10	0	6	4	-1	6000	0.7	3600	1.05	280	-2	18	20	15600	12	252	-21
+Halls	Boston Hall B	v1	1.8	12	0	3	6	-1	4800	0.7	2800	1.05	720	-9	18	20	10400	9	252	-21
+Halls	Chicago Hall	v1	2.1	20	0	7	4	-1	5600	0.8	3200	1.05	800	-0	15	20	6400	8	252	-21
+Halls	Vienna Hall	v1	2.3	7	0	8	6	0	5600	0.55	2800	1	720	-9	20	19	22000	16	252	-21
+Halls	Worcester Hall	v1	2.25	8	0	6	4	-1	7600	0.7	1800	1.4	360	-11	16	20	15600	19	252	-21
+Halls	Piano Trio Hall	v1	1.8	7	0	5	5	-1	5200	0.75	3200	1	720	-13	16	20	10000	6	252	-21
+Halls	Troy Hall	v1	2.3	10	10	5	4	1	8800	0.85	1200	1.2	640	-10	18	20	14000	12	252	-21
+Halls	Hilltop Church	v1	3.5	8	10	5	8	-1	8400	0.95	800	2.5	360	-11	20	20	15600	7	252	-21
+Halls	Craftsmen's Hall	v1	2.25	10	0	6	3	-1	7200	0.8	4000	1.5	240	-5	20	17	5600	6	428	-20
+Halls	Alpine Priory	v1	3	10	10	6	2	-1	5600	0.55	4000	2	400	-3	20	17	4400	14	252	-21
+Halls	Corner Hall A	v1	1.9	10	30	3	6	-1	4000	0.8	2000	0.9	640	-18	20	18	10000	22	252	-21
+Halls	Corner Hall B	v1	1.9	10	30	3	6	-1	4000	0.8	2400	0.9	640	-18	20	18	10000	22	300	-12
+Halls	Mirror Hall A	v1	2.3	7	0	6	3	1	7200	0.65	2000	1.35	2400	-10	20	20	8800	21	444	-18
+Halls	Mirror Hall B	v1	2.25	22	20	6	5	-1	6400	0.75	3200	1.3	720	-6	16	20	10400	15	300	-18
+Halls	Piano Hall	v1	2	16	24	3	5	1	6400	0.8	2800	1	560	-8	16	20	10400	16	252	-21
+Moving Halls	Moving Large Hall	v2	2.35	25	24	8	4	7	3600	0.75	3600	1.2	720	-13	8	20	3200	21	252	-21
+Moving Halls	Moving Large Stage	v2	2.3	27	24	7	4	7	3600	0.8	3600	1.25	1200	-10	14	20	4400	28	252	-21
+Moving Halls	Moving Medium Hall	v2	1.75	17	24	8	5	7	4800	0.75	3600	1.25	720	-10	8	20	3200	13	252	-21
+Moving Halls	Moving Medium Stage	v2	1.75	22	24	8	6	7	4000	0.75	3600	1.25	800	-8	14	20	7600	23	252	-21
+Moving Halls	Moving Small Hall	v2	1.15	15	24	7	5	7	4400	0.7	3600	1	800	-10	6	20	3200	6	252	-21
+Moving Halls	Moving Small Stage	v2	1.15	11	24	7	5	7	4400	0.7	3600	1	800	-13	12	20	6800	23	252	-21
+Moving Halls	Large Church	v2	4.1	20	0	1	5	6	2800	0.7	1800	1.55	1000	-8	6	20	6000	24	252	-21
+Moving Halls	Small Church	v2	2.5	7	0	6	7	7	3600	0.7	3200	1	560	-17	10	20	6800	20	252	-21
+Moving Halls	Jazz Hall	v2	1.35	15	0	7	6	7	8800	0.7	5600	1.2	720	-10	8	20	10800	20	252	-21
+Moving Halls	West Hall	v2	2.2	15	0	5	4	-1	3600	0.7	3200	1.6	560	-5	20	18	8800	13	252	-21
+Moving Halls	Concert Stage A	v2	2	18	64	3	4	4	5200	0.7	3600	1.6	1000	-9	18	20	8800	25	252	-21
+Moving Halls	Concert Stage B	v2	1.9	15	26	6	1	2	4800	0.7	3600	1.6	1000	-9	20	20	8800	19	252	-21
+Moving Halls	Live Hall	v2	2.6	20	0	4	5	3	3200	0.7	2800	1.2	720	-10	20	20	11200	23	300	-15
+Moving Halls	Concert Grand	v2	2	18	24	3	4	2	4800	0.7	2800	1.4	800	-10	18	20	8800	17	236	-20
+Nonlinear	Nonlinear A	nonlinear	7	7	0	5	5	-1	6000	1	4000	1	400	-21	0	20	6000	0	252	-21
+Nonlinear	Nonlinear B	nonlinear	5	5	0	5	5	-1	6400	1	4000	1	400	-21	17	20	8000	9	252	-21
+Nonlinear	Nonlinear C	nonlinear	10	10	0	5	5	-1	4800	1	4000	1	400	-21	15	20	8400	20	252	-21
+Nonlinear	Nonlinear D	nonlinear	10	10	0	5	5	-1	8000	1	4000	1	400	-21	20	16	6400	23	252	-21
+Plates	Bright Plate	v1	2	4	0	3	7	2	6400	0.8	5600	0.7	1200	-15	20	20	10400	15	252	-21
+Plates	Dark Plate	v1	1.5	4	0	3	7	2	4800	0.8	4000	0.9	800	-15	20	20	6800	8	252	-21
+Plates	London Plate	v1	1.8	4	0	1	10	-1	4400	0.95	3200	1	800	-10	20	20	7200	2	252	-21
+Plates	Snare Plate A	v1	1.2	10	0	2	9	3	6800	0.9	3200	1	1000	-9	20	20	12000	5	252	-21
+Plates	Snare Plate B	v1	1	10	20	3	9	1	7200	0.85	3600	0.95	800	-10	19	20	10400	3	252	-21
+Plates	Vocal Plate A	v1	1.5	5	24	5	7	3	6400	0.9	5600	0.85	1200	-19	20	20	8000	15	252	-21
+Plates	Old Plate	v1	1.25	6	0	4	2	-1	7600	0.85	5600	1	400	-8	20	18	10000	7	252	-21
+Plates	Rich Plate	v1	1.9	5	0	8	4	3	9200	1	6400	0.95	800	-9	18	20	15200	4	252	-21
+Plates	Gold Plate	v1	1.8	10	0	2	8	-1	5200	0.8	3600	1.2	480	-10	15	20	9600	2	252	-21
+Plates	Dense Plate	v1	1.7	3	0	3	10	7	5600	0.8	4800	0.9	1000	-15	20	20	6400	4	252	-21
+Plates	Silver Plate	v1	2	8	10	3	8	2	8800	0.8	4800	0.95	1000	-15	18	20	10400	5	252	-21
+Plates	Percussion Plate	v1	1.1	2	0	3	7	3	5200	0.8	5600	0.8	1200	-10	20	18	6400	3	252	-21
+Plates	Echo Plate	v1	1.7	3	60	4	8	2	5600	0.8	4800	0.9	1000	-15	18	20	7200	19	252	-21
+Plates	Digital Plate A	v1	1.7	8	0	3	8	10	6400	0.75	5600	0.8	1000	-11	20	18	9600	0	252	-21
+Plates	Digital Plate B	v1	1.6	7	0	2	10	5	5600	0.9	2800	1.3	400	-6	20	20	9600	2	252	-21
+Plates	Large Plate	v1	2.2	10	0	1	9	-1	4800	0.8	3200	1.1	800	-10	20	20	9600	7	252	-21
+Plates	Small Plate	v1	0.9	5	0	3	9	-1	5600	0.8	4800	0.95	400	-10	20	18	10000	4	252	-21
+Plates	Fat Plate	v1	0.95	5	0	3	8	9	6000	0.8	3600	1.2	240	-2	20	20	9600	2	252	-21
+Plates	Crystal Plate	v1	1.35	17	18	3	4	4	12000	0.8	2800	0.75	4000	-20	20	10	15200	4	252	-21
+Plates	Sun Plate A	v1	2.55	2	0	6	5	1	10000	0.85	1800	1.05	560	-11	20	16	22000	15	252	-21
+Plates	Sun Plate B	v1	2.55	2	0	6	5	3	10400	0.9	1600	1.05	560	-11	20	16	22000	15	252	-21
+Plates	Sun Plate C	v1	2.15	3	0	5	7	-1	8400	0.8	3600	1.4	400	-20	20	16	15200	6	252	-21
+Plates	Vocal Plate B	v1	2.3	2	0	6	5	3	10000	0.9	1600	1.05	560	-11	20	16	11600	15	260	-12
+Plates	Reproduction Plate	v1	1.9	10	0	7	4	2	6000	0.9	2000	1.1	320	-10	18	20	11200	9	276	-10
+Moving Plates	Moving Plate	v2	2	1	0	8	7	5	10000	0.8	6400	0.7	1200	-10	17	20	12400	9	252	-21
+Moving Plates	Moving Small Plate	v2	1.5	3	0	6	7	2	8800	0.9	2800	1.05	400	-9	20	19	10000	9	252	-21
+Moving Plates	Moving Snare Plate	v2	1.2	3	20	6	9	4	9200	1	4800	0.8	640	-13	20	19	10000	11	252	-21
+Moving Plates	Moving Dark Plate	v2	2	5	0	7	8	2	3600	1	3200	1.1	280	-9	17	20	8800	8	252	-21
+Moving Plates	Moving Rich Plate A	v2	2	3	0	9	6	4	7200	0.7	7200	0.9	640	-17	13	20	8400	8	252	-21
+Moving Plates	Moving Rich Plate B	v2	2	3	0	9	4	-1	7200	0.7	6400	0.9	640	-17	18	20	10800	20	252	-21
+Moving Plates	Thin Plate	v2	1.4	4	0	7	6	-1	17600	0.9	8000	0.6	640	-20	16	20	22000	9	252	-21
+Moving Plates	Moving Vocal Plate A	v2	1.7	6	30	8	5	6	8800	0.9	4800	0.9	640	-15	18	20	14800	8	252	-21
+Moving Plates	Moving Vocal Plate B	v2	1.5	10	20	6	6	6	6400	0.9	2000	0.85	280	-14	18	20	10800	8	276	-10
+Moving Plates	Drum Plate	v2	1.35	5	0	5	8	1	6800	0.9	2800	1.05	320	-12	20	19	10400	9	196	-18
+Moving Plates	Moving Large Plate	v2	2.2	5	0	6	7	1	7200	0.9	2400	1.2	720	-10	20	19	12000	9	252	-21
+Moving Plates	Moving Fat Plate	v2	0.95	10	0	5	8	8	5200	0.9	3200	1.5	1000	-2	20	20	7600	5	204	-15
+Moving Plates	First Plate	v2	1.9	7	0	8	6	-1	6800	0.75	3200	1	800	-14	20	16	10800	15	252	-21
+Moving Plates	Vocal Shimmer	v2	1.8	18	20	9	5	2	8000	0.9	3600	0.9	720	-14	18	20	9600	8	236	-10
+Rooms	Studio A	v1	0.7	2	4	2	8	1	8400	0.85	6400	0.7	1200	-3	20	15	11600	4	252	-21
+Rooms	Studio B Close	v1	0.75	2	0	1	10	1	8000	0.7	2800	1.15	560	-0	20	13	8000	7	252	-21
+Rooms	Studio B Far	v1	0.65	5	0	3	7	-1	9200	0.8	2000	1.15	480	-3	20	19	10000	12	252	-21
+Rooms	Studio C	v1	0.55	2	0	3	0	-1	7200	0.9	3600	1.15	560	-2	20	17	8000	4	252	-21
+Rooms	Studio D	v1	0.45	5	0	5	3	-1	7200	0.8	4000	1.5	320	-0	18	20	14800	2	252	-21
+Rooms	Studio E	v1	1	1	0	3	0	-1	4800	0.8	3200	1	560	-1	20	19	12000	4	252	-21
+Rooms	Deep Stone Room	v1	1.2	5	20	4	6	1	5600	0.9	5600	0.8	1000	-8	17	20	16000	9	252	-21
+Rooms	Music Room	v1	1	20	0	5	4	2	7600	0.9	5600	1	800	-9	13	20	8800	17	252	-21
+Rooms	Heavy Room	v1	0.6	5	0	5	2	-1	9600	0.75	7200	1.35	560	-0	20	19	6400	9	252	-21
+Rooms	Large Wooden Room	v1	1.2	6	0	3	3	0	8000	0.75	4800	0.85	1000	-9	20	19	10400	9	252	-21
+Rooms	Small Wooden Room	v1	0.6	5	0	5	3	-1	9600	0.75	7200	0.9	1000	-7	20	20	10400	9	252	-21
+Rooms	Large Tiled Room	v1	1.2	10	0	3	2	-1	9600	0.7	6400	0.7	1400	-10	20	18	16000	18	252	-21
+Rooms	Medium Tiled Room	v1	1	4	0	1	1	-1	9600	0.75	6400	0.75	1400	-10	20	16	16000	9	252	-21
+Rooms	Small Tiled Room	v1	0.7	0	0	4	0	-1	9600	0.8	6400	0.45	1400	-12	20	16	16800	9	252	-21
+Rooms	Drums and Chamber	v1	1.2	10	60	5	4	10	6400	0.7	3600	0.9	1000	-6	18	20	11200	9	252	-21
+Rooms	Swing Guitar Room	v1	0.8	2	4	5	3	3	5200	0.85	3200	1	480	-10	20	18	12800	6	252	-21
+Rooms	Small Vocal Room	v1	0.95	0	0	4	6	2	7200	0.55	1800	1.75	2000	-12	20	8	7200	1	252	-21
+Rooms	Glass Room	v1	0.8	3	0	4	0	-1	6400	0.85	5600	0.6	1600	-13	20	17	18400	19	252	-21
+Rooms	Percussion Room	v1	0.7	3	0	3	3	3	7200	0.6	6400	0.7	720	-11	20	18	13600	18	252	-21
+Rooms	Marble Foyer	v1	1.25	8	10	3	1	-1	6400	0.8	4000	0.65	1600	-15	20	17	16400	19	252	-21
+Rooms	Large Focused Room	v1	2.6	20	0	6	1	0	4800	0.7	1000	1.4	800	-9	19	20	16800	19	252	-21
+Rooms	Small Focused Room	v1	1.2	10	10	6	2	-1	5600	0.7	2800	1.1	640	-6	18	20	15600	15	252	-21
+Rooms	Large Red Room	v1	1	4	0	5	1	-1	9600	0.75	3600	0.9	1200	-7	20	12	14000	9	252	-21
+Rooms	Red Room	v1	0.4	0	0	5	1	-1	10400	0.8	3600	0.9	1600	-7	20	12	13600	9	252	-21
+Rooms	Blue Room	v1	0.6	2	0	6	4	-1	9600	0.65	6400	0.7	2000	-9	20	11	8800	8	252	-21
+Rooms	Large Room	v1	1.1	5	0	4	4	2	6000	0.65	2400	0.95	800	-12	20	16	7200	7	252	-21
+Rooms	Small Room	v1	0.6	0	0	4	5	2	6800	0.55	2000	1.05	1000	-12	20	10	7200	6	252	-21
+Rooms	Front Room	v1	0.4	2	0	3	3	9	6000	0.75	4000	0.95	480	-15	20	16	12000	3	252	-21
+Rooms	Center Room	v1	0.5	3	2	4	3	5	5600	0.75	3600	1	480	-12	20	20	10000	5	252	-21
+Rooms	Back Room	v1	0.55	4	4	3	5	7	5600	0.65	3600	1.05	280	-10	16	20	9200	7	252	-21
+Rooms	Studio K	v1	0.2	2	6	2	3	-1	6800	0.4	7200	1.4	640	-12	20	14	7200	5	252	-21
+Rooms	Late Night Room	v1	0.85	4	10	1	4	-1	8400	0.95	9600	0.7	1200	-11	20	16	11600	9	252	-21
+Rooms	Farmhouse Room	v1	2.3	10	24	3	2	-1	4800	0.9	1200	0.4	320	-20	20	16	10000	8	252	-21
+Rooms	Oakland Room	v1	1.45	15	20	2	3	-1	5600	0.85	2800	0.9	1000	-10	20	12	5200	15	252	-21
+Rooms	Performance Room	v1	1.5	10	20	2	2	-1	5200	0.7	3200	0.85	800	-17	20	11	6000	15	252	-21
+Rooms	Long Wooden Room	v1	1.2	6	0	3	3	-1	7600	0.75	4800	0.85	1000	-9	19	20	10400	9	236	-16
+Moving Rooms	Music Club	v2	1.05	8	0	7	6	6	5200	0.75	3200	1.05	1000	-16	9	20	3200	20	252	-21
+Moving Rooms	Moving Large Room	v2	0.7	7	0	7	5	-1	4800	0.75	3200	1.1	720	-9	18	20	6800	10	252	-21
+Moving Rooms	Moving Medium Room	v2	0.55	6	0	4	6	2	5200	0.75	2800	1.2	720	-9	18	20	5600	8	252	-21
+Moving Rooms	Moving Small Room	v2	0.4	0	0	3	6	1	5200	0.6	2800	1.05	280	-7	17	20	10400	6	252	-21
+Moving Rooms	Moving Large Wooden Room	v2	1.2	6	0	8	6	4	6000	0.75	5600	0.8	1000	-20	13	20	11200	21	252	-21
+Moving Rooms	Moving Small Wooden Room	v2	0.8	4	10	1	5	-1	4800	0.75	4000	0.8	1800	-18	11	20	3200	10	252	-21
+Moving Rooms	Moving Large Chamber	v2	2	6	10	3	6	5	4800	0.9	2800	0.9	280	-15	20	18	8000	9	252	-21
+Moving Rooms	Moving Small Chamber	v2	1.5	3	6	4	6	4	5200	0.9	3200	0.9	320	-15	18	20	8800	4	252	-21
+Moving Rooms	Moving Bright Chamber	v2	1.85	5	10	4	7	5	5600	0.9	5600	0.8	640	-12	20	18	10400	9	252	-21
+Moving Rooms	Tiled Room	v2	1.1	4	10	7	7	1	6400	0.8	5600	0.85	1000	-15	20	20	11600	10	252	-21
+Moving Rooms	Moving Fat Chamber	v2	1.35	5	10	9	10	8	2800	0.75	3600	1.5	120	-4	17	20	17200	11	252	-21
+Moving Rooms	Studio 1	v2	0.75	0	0	5	10	-1	8400	0.6	6400	0.9	1200	-3	20	16	14000	11	252	-21
+Moving Rooms	Studio 2	v2	0.6	3	0	5	7	-1	6800	0.8	5600	0.9	1200	-3	16	20	10000	5	252	-21
+Moving Rooms	Studio 3	v2	0.7	4	0	6	7	5	5200	0.7	2800	1.2	560	-0	20	16	2800	7	252	-21
+Moving Rooms	Studio 4	v2	1.05	3	0	1	7	-1	4800	0.7	2800	1.5	320	-0	20	17	9600	8	252	-21
+Moving Rooms	Guitar Room	v2	1.2	18	0	3	4	2	5200	0.75	3200	1.05	640	-11	20	20	9600	25	300	-14
+Moving Rooms	Marble Room	v2	1.3	3	0	2	8	3	6000	0.85	3600	1.15	360	-11	20	20	10000	22	180	-16
+Moving Rooms	Moving Deep Chamber	v2	1.9	10	10	3	6	3	4400	0.85	2800	1	320	-14	19	20	8800	9	364	-17
+Moving Rooms	Moving Dark Chamber	v2	2	9	10	2	7	3	3600	0.8	2000	1.05	360	-12	18	20	3600	12	284	-17
+Moving Rooms	Moving Vocal Chamber	v2	1.7	16	20	8	6	7	6800	0.9	2800	1	720	-17	18	20	12800	4	340	-17
+Moving Rooms	Wide Room	v2	1	15	0	4	4	3	4000	0.7	3600	1.05	560	-12	20	17	10000	15	180	-18
+Moving Rooms	Lush Room	v2	0.9	25	0	5	3	3	4000	0.8	3200	1.05	360	-10	20	20	6000	19	204	-11
+Spaces	North Church	v1	3.2	11	0	5	3	0	5600	0.5	2400	1.3	640	-6	17	20	12000	15	252	-21
+Spaces	East Church	v1	3.3	15	0	2	5	0	8000	0.55	2800	0.5	640	-15	20	18	22000	19	252	-21
+Spaces	South Church	v1	3.9	12	0	5	4	0	5200	0.6	1200	1.1	240	-4	19	20	14400	19	252	-21
+Spaces	West Church	v1	5.4	20	0	6	1	0	4800	0.7	1000	1	800	-9	19	20	16800	16	252	-21
+Spaces	Cinema Room	v1	0.45	0	4	8	4	-1	4800	0.6	2400	0.8	1000	-4	20	20	5600	9	252	-21
+Spaces	Scoring Stage	v1	2.2	18	0	7	2	0	7600	0.75	2400	0.9	720	-5	19	20	9600	19	252	-21
+Spaces	Bath House	v1	3.9	15	6	9	6	0	8800	0.85	1000	0.35	640	-20	16	20	22000	19	252	-21
+Spaces	Car Park	v1	3.5	30	48	3	0	-1	2000	0.5	1600	1.5	120	-12	18	20	4800	4	252	-21
+Spaces	Arena	v1	2.3	28	80	2	1	0	5600	0.6	2800	1.35	640	-10	14	20	1200	19	252	-21
+Spaces	Redwood Forest	v1	1.9	30	220	4	4	0	3200	0.6	3200	1.25	240	-10	20	20	22000	19	252	-21
+Spaces	Summer Festival	v1	3	30	20	3	3	0	4800	0.65	2000	1.4	480	-6	20	16	15600	18	252	-21
+Spaces	College Yard	v1	3.5	30	300	3	2	-1	3200	0.45	2400	0.9	720	-12	20	8	7200	19	252	-21
+Spaces	Hillside	v1	8	30	300	3	9	-1	1600	0.35	1000	0.2	1800	-20	20	10	1000	5	252	-21
+Spaces	Cavern	v1	4	18	0	4	3	-1	3600	0.6	1400	4	200	-5	19	20	5600	19	252	-21
+Spaces	Open Quarry	v1	5.1	15	0	1	0	0	3600	0.65	800	4	200	-0	13	20	12000	19	252	-21
+Spaces	Gated Space	v1	1.5	12	32	9	8	8	7600	0.2	720	0.8	240	-6	19	20	15200	10	252	-21
+Spaces	Mirror Chapel	v1	3.8	22	0	9	4	3	5600	0.7	2400	1.2	640	-6	18	20	11200	20	252	-21
+Spaces	Mirror Church	v1	4	25	0	3	4	4	5600	0.7	2400	1.3	320	-6	15	20	14000	20	252	-21
+Moving Spaces	Open Space	v2	2.1	27	180	1	0	-1	1800	0.7	2000	1	800	-14	20	15	1800	24	500	-14
+Moving Spaces	Medium Space	v2	1.4	10	0	0	2	-1	2800	0.7	3600	0.95	480	-10	20	14	10000	7	252	-21
+Moving Spaces	Small Space	v2	0.6	4	0	0	2	-1	2800	0.7	3600	0.8	360	-10	20	15	10000	4	252	-21
+Moving Spaces	Voice Ambience	v2	1.7	20	0	6	4	2	6800	0.8	3200	0.9	200	-13	18	20	8000	12	252	-21
+Moving Spaces	Low End Bloom	v2	1.45	25	0	3	5	3	6800	0.7	4800	4	400	-0	9	20	10000	18	252	-21
+Moving Spaces	Cathedral	v2	5.5	13	0	3	6	1	4000	0.7	1000	1.1	280	-12	16	20	17200	15	500	-20
+Moving Spaces	Grand Stage	v2	2.45	1	0	2	6	-1	4800	0.8	2400	1.2	1400	-4	20	19	6000	2	252	-21
+Moving Spaces	Lush Church	v2	5	17	0	3	1	7	4000	0.65	2800	1.15	280	-12	18	20	11600	24	252	-21
+Moving Spaces	Grand Church	v2	5	10	0	3	2	3	4000	0.6	2800	0.7	160	-13	18	20	10800	14	252	-21
+Moving Spaces	Concert Swell	v2	5	14	0	3	1	3	3200	0.7	2400	1.15	720	-12	18	20	9600	24	692	-15
+Moving Spaces	Long Vocal Space	v2	2.4	12	0	4	3	5	7200	0.6	5600	0.5	2000	-20	0	20	14800	31	252	-21
+Moving Spaces	Dark Warm Room	v2	1	15	10	4	6	3	3600	0.7	3200	1.3	480	-10	19	20	2400	11	204	-18
+Moving Spaces	Live Room	v2	1.5	20	10	3	5	4	4000	0.9	4800	1	560	-15	20	18	12000	22	244	-13
+Moving Spaces	Falling Stars	v2	8.4	28	0	6	4	6	3600	0.7	2400	1.25	720	-6	18	20	9600	22	660	-12
+Moving Spaces	Wooden Ballroom	v2	7	30	0	2	4	4	2000	0.6	2400	2.1	360	-5	18	20	7600	27	676	-12
+Moving Spaces	Cold Store	v2	8	25	0	10	4	4	7600	1	5600	0.5	640	-4	20	20	10000	20	660	-12
+Moving Spaces	Glass Beads	v2	5.5	20	24	8	6	7	16000	1	9600	0.2	3200	-20	0	20	11600	16	252	-21
+Moving Spaces	Singing Woods	v2	2.6	30	34	0	0	1	2000	0.7	2000	1.25	800	-6	20	15	2800	31	100	-14
+Moving Spaces	Slow Bloom	v2	5.8	30	236	0	0	-1	1800	0.2	2000	1	240	-20	20	15	6400	31	780	-6
+Moving Spaces	Brick Chamber	v2	0.7	21	0	8	2	1	7600	0.2	9600	1.5	1200	-18	10	20	12000	29	252	-21
