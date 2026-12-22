@@ -159,7 +159,7 @@ void AlgorithmSwitch::refresh()
 
 namespace
 {
-const char* const kSections[] { "Reverb", "EQ", "Dynamics", "Surround" };
+const char* const kSections[] { "Reverb", "Dynamics", "Surround", "EQ" };
 
 void setParameter (SeptimaProcessor& p, int id, double v)
 {
@@ -820,27 +820,27 @@ void SeptimaEditor::Stage::paint (juce::Graphics& g)
     g.setFont (Skin::font (29));
     g.drawText ("Septima", 32, 16, 200, 44, juce::Justification::centredLeft, false);
     g.setFont (Skin::font (16, 500));
-    const int section = tab != nullptr ? *tab : 0;
-    if (section == 0)
+    const int section = tab != nullptr ? *tab : int (SeptimaProcessor::reverbTab);
+    if (section == SeptimaProcessor::reverbTab)
         for (const auto& [title, x] : std::initializer_list<std::pair<const char*, int>> { { "Texture", kTexture }, { "Early", kEarly }, { "Decay by frequency", kDecay }, { "Delay", kDelay } }) g.drawText (title, x + 8, kStrip + 14, 200, 22, juce::Justification::centredLeft, false);
-    if (section == 1)
+    if (section == SeptimaProcessor::eqTab)
         for (const auto& [title, x] : std::initializer_list<std::pair<const char*, int>> { { "EQ", kEq + 46 }, { "Lo cut", kLowCut + 2 }, { "Low", kLow + 10 }, { "Mid", kMid + 10 }, { "High", kHigh + 10 }, { "Hi cut", kHighCut + 2 } }) g.drawText (title, x, kStrip + 14, 200, 22, juce::Justification::centredLeft, false);
-    if (section == 1)
+    if (section == SeptimaProcessor::eqTab)
     {
         g.setColour (hex (s.dim));
         g.setFont (Skin::font (14));
         g.drawFittedText ("Shapes the reverb, not the dry sound", kEq, kStrip + 52, 70, 60, juce::Justification::topLeft, 3);
     }
-    if (section == 2)
+    if (section == SeptimaProcessor::dynamicsTab)
         for (const auto& [title, x] : std::initializer_list<std::pair<const char*, int>> { { "Ducker", kDuck + 44 }, { "Compressor", kComp + 44 } }) g.drawText (title, x + 4, kStrip + 14, 200, 22, juce::Justification::centredLeft, false);
-    if (section == 3 && surround != nullptr && surround())
+    if (section == SeptimaProcessor::surroundTab && surround != nullptr && surround())
     {
         g.drawText ("Surround", kTexture + 4, kStrip + 14, 100, 22, juce::Justification::centredLeft, false);
         const int r = row != nullptr ? juce::jlimit (0, 5, *row) : 0;
         g.drawText (juce::String (surround::surroundRowName (r)) + " speakers", kSurRow + 4, kStrip + 14, 220, 22, juce::Justification::centredLeft, false);
         g.drawText ("Between speakers", kSurBetween + 4, kStrip + 14, 200, 22, juce::Justification::centredLeft, false);
     }
-    else if (section == 3)
+    else if (section == SeptimaProcessor::surroundTab)
     {
         const auto area = juce::Rectangle<int> (kTexture, kStrip + 34, kWidth - 32 - kTexture, kHeight - kStrip - 60);
         g.setColour (hex (s.ink));
@@ -1067,19 +1067,19 @@ void SeptimaEditor::refresh()
     bar.refresh();
     compare.show (processor.onB());
     algorithms.refresh();
-    if (processor.tab == 1)
+    if (processor.tab == SeptimaProcessor::eqTab)
     {
         for (auto& s : switches) s->refresh();
         for (auto& s : shapes) s->refresh();
     }
-    if (processor.tab == 2)
+    if (processor.tab == SeptimaProcessor::dynamicsTab)
     {
         for (auto& s : switches) s->refresh();
         for (auto& c : choices) c->refresh();
         duckMeter.refresh();
         compMeter.refresh();
     }
-    if (processor.tab == 3)
+    if (processor.tab == SeptimaProcessor::surroundTab)
     {
         for (auto& c : choices) c->refresh();
         modes.refresh();
@@ -1094,14 +1094,14 @@ void SeptimaEditor::refresh()
 
 void SeptimaEditor::showTab()
 {
-    for (auto* c : reverbParts) c->setVisible (processor.tab == 0);
-    for (auto* c : eqParts) c->setVisible (processor.tab == 1);
-    for (auto* c : dynamicParts) c->setVisible (processor.tab == 2);
+    for (auto* c : reverbParts) c->setVisible (processor.tab == SeptimaProcessor::reverbTab);
+    for (auto* c : eqParts) c->setVisible (processor.tab == SeptimaProcessor::eqTab);
+    for (auto* c : dynamicParts) c->setVisible (processor.tab == SeptimaProcessor::dynamicsTab);
     wasSurround = processor.speakers().surround;
     shownRow = processor.surroundRow;
-    for (auto* c : surroundParts) c->setVisible (processor.tab == 3 && wasSurround);
+    for (auto* c : surroundParts) c->setVisible (processor.tab == SeptimaProcessor::surroundTab && wasSurround);
     for (int r = 0; r < 6; ++r)
-        for (auto* c : rowParts[std::size_t (r)]) c->setVisible (processor.tab == 3 && wasSurround && r == shownRow);
+        for (auto* c : rowParts[std::size_t (r)]) c->setVisible (processor.tab == SeptimaProcessor::surroundTab && wasSurround && r == shownRow);
     stage.repaint();
 }
 

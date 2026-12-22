@@ -72,16 +72,16 @@ int main (int argc, char** argv)
             picture (w.editor, out, juce::String (Skin::schemes()[std::size_t (i)].name).toLowerCase());
         }
         w.editor.skin.choose (Skin::kMidnight);
-        p->tab = 1;
+        p->tab = SeptimaProcessor::eqTab;
         set (*p, { { param::eqOn, 1 }, { param::lcOn, 1 }, { param::lcHz, 120 }, { param::loOn, 1 }, { param::loDb, -3 }, { param::hiOn, 1 }, { param::hiDb, 2.5 } });
         w.editor.showTab();
         picture (w.editor, out, "eq");
-        p->tab = 2;
+        p->tab = SeptimaProcessor::dynamicsTab;
         set (*p, { { param::duckOn, 1 }, { param::compOn, 1 }, { param::compThr, -36 } });
         play (*p);
         w.editor.showTab();
         picture (w.editor, out, "dynamics");
-        p->tab = 0;
+        p->tab = SeptimaProcessor::reverbTab;
         w.editor.showTab();
         for (auto* c : w.editor.getChildComponent (0)->getChildren())
             if (auto* bar = dynamic_cast<PresetBar*> (c)) bar->onClick();
@@ -90,7 +90,7 @@ int main (int argc, char** argv)
     {
         auto p = make (juce::AudioChannelSet::create7point1point4());
         p->load (p->bank().find ("Halls", "Large Hall"));
-        p->tab = 3;
+        p->tab = SeptimaProcessor::surroundTab;
         Window w (*p);
         picture (w.editor, out, "surround");
     }

@@ -110,16 +110,16 @@
   <div class="wide">
     <div class="intro">
       <h2>Fit the reverb to the mix</h2>
-      <p>EQ, ducking and compression work on the reverb only. Your dry sound stays as it was.</p>
+      <p>Ducker, compressor and EQ, in that order, work on the reverb only. Your dry sound stays as it was.</p>
     </div>
     <div class="tabs" role="tablist" aria-label="Tools">
-      <button role="tab" id="tab-eq" aria-controls="page-eq" aria-selected="true">EQ</button>
-      <button role="tab" id="tab-dynamics" aria-controls="page-dynamics" aria-selected="false" tabindex="-1">Dynamics</button>
+      <button role="tab" id="tab-dynamics" aria-controls="page-dynamics" aria-selected="true">Dynamics</button>
       <button role="tab" id="tab-surround" aria-controls="page-surround" aria-selected="false" tabindex="-1">Surround</button>
+      <button role="tab" id="tab-eq" aria-controls="page-eq" aria-selected="false" tabindex="-1">EQ</button>
     </div>
-    <div role="tabpanel" id="page-eq" aria-labelledby="tab-eq"><img class="window" src="img/eq.webp" width="2360" height="350" alt="The EQ controls" loading="lazy"><p>Low cut, three bands and high cut. The low and high bands can be shelves or bells. Turning a knob switches its band on.</p></div>
-    <div role="tabpanel" id="page-dynamics" aria-labelledby="tab-dynamics" hidden><img class="window" src="img/dynamics.webp" width="2360" height="350" alt="The ducker and compressor controls" loading="lazy"><p>The ducker lowers the reverb while the source plays, from its own input or a sidechain. It can leave the early reflections alone and duck only the tail. The compressor evens out what is left.</p></div>
+    <div role="tabpanel" id="page-dynamics" aria-labelledby="tab-dynamics"><img class="window" src="img/dynamics.webp" width="2360" height="350" alt="The ducker and compressor controls" loading="lazy"><p>The ducker lowers the reverb while the source plays, from its own input or a sidechain. It can leave the early reflections alone and duck only the tail. The compressor evens out what is left.</p></div>
     <div role="tabpanel" id="page-surround" aria-labelledby="tab-surround" hidden><img class="window" src="img/surround.webp" width="2360" height="350" alt="The surround controls with a 7.1.4 speaker map" loading="lazy"><p>From LCR to 9.1.6, every speaker pair has a reverb of its own. Eight modes decide how sound travels between them, and each row of speakers has its own trim, delay and width.</p></div>
+    <div role="tabpanel" id="page-eq" aria-labelledby="tab-eq" hidden><img class="window" src="img/eq.webp" width="2360" height="350" alt="The EQ controls" loading="lazy"><p>Low cut, three bands and high cut. The low and high bands can be shelves or bells. Turning a knob switches its band on.</p></div>
   </div>
 </section>
 

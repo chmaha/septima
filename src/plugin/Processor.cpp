@@ -323,7 +323,6 @@ void SeptimaProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::Mid
         if (duckAll)
             for (int c = 0; c < outCh; ++c)
                 juce::FloatVectorOperations::multiply (wetSum.getWritePointer (c), ducking, n);
-        eq.process (wetSum.getArrayOfWritePointers(), outCh, n, settings);
         std::fill_n (key.begin(), n, 0.0f);
         for (int c = 0; c < outCh; ++c)
         {
@@ -333,6 +332,7 @@ void SeptimaProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::Mid
         compressor.process (key.data(), squeeze.data(), n, squeezing);
         for (int i = 0; i < n; ++i) squeeze[std::size_t (i)] *= makeup.getNextValue();
         for (int c = 0; c < outCh; ++c) juce::FloatVectorOperations::multiply (wetSum.getWritePointer (c), squeeze.data(), n);
+        eq.process (wetSum.getArrayOfWritePointers(), outCh, n, settings);
         auto dryGlide = dryGain, wetGlide = wetGain;
         for (int c = 0; c < outCh; ++c)
         {

@@ -263,7 +263,7 @@ int main (int argc, char** argv)
         shot (e, out.getChildFile ("browser.png"));
         for (auto* c : stage->getChildren())
             if (auto* br = dynamic_cast<Browser*> (c)) br->onClose();
-        p->tab = 1;
+        p->tab = SeptimaProcessor::eqTab;
         e.showTab();
         for (const auto& [id, v] : std::initializer_list<std::pair<int, double>> { { param::eqOn, 1 }, { param::lcOn, 1 }, { param::lcHz, 300 }, { param::loOn, 1 }, { param::loDb, -6 }, { param::midOn, 1 }, { param::midDb, 18 }, { param::midQ, 3 }, { param::hiOn, 1 }, { param::hiDb, 8 }, { param::hcOn, 1 }, { param::hcHz, 6000 } }) set (*p, id, v);
         shot (e, out.getChildFile ("eq.png"));
@@ -275,7 +275,7 @@ int main (int argc, char** argv)
             play (*p, b, 256);
             check (b.getMagnitude (0, 48000) < 4 && std::isfinite (b.getRMSLevel (0, 0, 48000)), "the EQ at extreme settings stays stable");
         }
-        p->tab = 2;
+        p->tab = SeptimaProcessor::dynamicsTab;
         e.showTab();
         for (const auto& [id, v] : std::initializer_list<std::pair<int, double>> { { param::duckOn, 1 }, { param::compOn, 1 }, { param::compThr, -40 }, { param::compRatio, 8 } }) set (*p, id, v);
         {
@@ -284,11 +284,26 @@ int main (int argc, char** argv)
             check (p->duckCut.load() > 3 && p->compCut.load() > 1 && std::isfinite (b.getRMSLevel (0, 0, 48000)), "the ducker and compressor cut on loud input (" + juce::String (p->duckCut.load(), 1) + " and " + juce::String (p->compCut.load(), 1) + " dB)");
         }
         shot (e, out.getChildFile ("dynamics.png"));
-        p->tab = 3;
+        {
+            std::array<float, 2> cut {}, level {};
+            for (int boosted = 0; boosted < 2; ++boosted)
+            {
+                auto q = std::unique_ptr<SeptimaProcessor> (static_cast<SeptimaProcessor*> (createPluginFilter()));
+                q->setNonRealtime (true);
+                for (const auto& [id, v] : std::initializer_list<std::pair<int, double>> { { param::mix, 100 }, { param::compOn, 1 }, { param::compThr, -40 }, { param::compRatio, 8 }, { param::eqOn, double (boosted) }, { param::midOn, double (boosted) }, { param::midDb, 18 } }) set (*q, id, v);
+                q->prepareToPlay (48000, 256);
+                juce::AudioBuffer<float> b = noise (48000, 48000);
+                play (*q, b, 256);
+                cut[std::size_t (boosted)] = q->compCut.load();
+                level[std::size_t (boosted)] = b.getRMSLevel (0, 24000, 24000);
+            }
+            check (cut[0] > 1 && std::abs (cut[0] - cut[1]) < 0.01f && level[1] > 1.5f * level[0], "the EQ comes after the compressor (cut " + juce::String (cut[0], 2) + " dB flat, " + juce::String (cut[1], 2) + " dB boosted)");
+        }
+        p->tab = SeptimaProcessor::surroundTab;
         e.showTab();
         shot (e, out.getChildFile ("surround-stereo.png"));
         for (const auto id : { param::duckOn, param::compOn, param::eqOn }) set (*p, id, 0);
-        p->tab = 0;
+        p->tab = SeptimaProcessor::reverbTab;
         e.showTab();
         p->load (p->bank().find ("Nonlinear", "Nonlinear B"));
         shot (e, out.getChildFile ("nonlinear.png"));
@@ -382,7 +397,7 @@ int main (int argc, char** argv)
         }
         {
             const juce::File out (argc > 1 ? juce::String (argv[1]) : home.getFullPathName());
-            s->tab = 3;
+            s->tab = SeptimaProcessor::surroundTab;
             std::unique_ptr<juce::AudioProcessorEditor> made (s->createEditor());
             auto& e = *static_cast<SeptimaEditor*> (made.get());
             e.setSize (SeptimaEditor::kWidth, SeptimaEditor::kHeight);

@@ -22,9 +22,10 @@
     <li><a href="#algorithms">Algorithms</a></li>
     <li><a href="#main">Main controls</a></li>
     <li><a href="#fine">Reverb page</a></li>
-    <li><a href="#eq">EQ page</a></li>
+    <li><a href="#order">Processing order</a></li>
     <li><a href="#dynamics">Dynamics page</a></li>
     <li><a href="#surround">Surround page</a></li>
+    <li><a href="#eq">EQ page</a></li>
     <li><a href="#presets">Presets</a></li>
     <li><a href="#help">If something is not right</a></li>
     <li><a href="#licence">Credits and licence</a></li>
@@ -58,7 +59,7 @@
 
 <h1 id="window" class="fresh">The window</h1>
 <figure><img src="../img/midnight.webp" alt="The main window"></figure>
-<p>The top row holds the presets and the algorithm. The dial and the eight knobs beside it are the main controls. The strip below has four pages, chosen at its left: Reverb, EQ, Dynamics and Surround.</p>
+<p>The top row holds the presets and the algorithm. The dial and the eight knobs beside it are the main controls. The strip below has four pages, chosen at its left: Reverb, Dynamics, Surround and EQ.</p>
 <table>
   <tr><th>Part</th><th>What it does</th></tr>
   <tr><td>Preset name</td><td>Opens the preset browser. The arrows step to the previous and next preset. The word <b>edited</b> appears once a setting differs from the preset.</td></tr>
@@ -85,7 +86,7 @@
   <tr><td>V2</td><td>A tail that keeps changing as it fades. The changes are in how the delay lines mix, not in their length, so held notes stay in tune.</td></tr>
   <tr><td>NonLin</td><td>Gated reverb that builds up, holds and stops. Size sets how long it lasts.</td></tr>
 </table>
-<p>In NonLin, only Size, Rolloff, Early, Reverb, Early Select, Early Rolloff, Mix and Output work on the main window and the Reverb page. The other knobs are dimmed and keep their values. The EQ, Dynamics and Surround pages work as usual.</p>
+<p>In NonLin, only Size, Rolloff, Early, Reverb, Early Select, Early Rolloff, Mix and Output work on the main window and the Reverb page. The other knobs are dimmed and keep their values. The Dynamics, Surround and EQ pages work as usual.</p>
 
 <h1 id="main" class="fresh">Main controls</h1>
 <table class="ranged">
@@ -127,21 +128,23 @@
   <tr><td>Modulation</td><td>Low to High, 0 to 10</td><td>How much the echo moves.</td></tr>
 </table>
 
-<h1 id="eq" class="fresh">EQ page</h1>
-<figure><img src="../img/eq.webp" alt="The EQ page"></figure>
-<p>The EQ shapes the reverb and leaves the dry sound alone. The switch at the left turns the whole EQ on or off, and every band has a switch of its own. Turning a band's knob switches on that band and the EQ.</p>
-<table class="ranged">
-  <tr><th>Control</th><th>Range</th><th>What it does</th></tr>
-  <tr><td>Lo cut, Hi cut</td><td>20 Hz to 20 kHz</td><td>Remove what is below or above the frequency.</td></tr>
-  <tr><td>Low, Mid, High</td><td></td><td>Three bands. The small switch makes Low and High a shelf or a bell.</td></tr>
-  <tr><td>Gain</td><td>&minus;18 to +18 dB</td><td>How much the band lifts or cuts.</td></tr>
-  <tr><td>Freq</td><td>20 Hz to 20 kHz</td><td>Where the band works.</td></tr>
-  <tr><td>Q</td><td>0.1 to 10</td><td>How narrow the band is. Higher is narrower.</td></tr>
+<h1 id="order" class="fresh">Processing order</h1>
+<p>The dry sound skips every step until the last one.</p>
+<table>
+  <tr><th>Step</th><th>What happens</th></tr>
+  <tr><td>1. Crossfeed</td><td>Surround only. Sound from each pair of speakers is shared with the reverbs of the others.</td></tr>
+  <tr><td>2. Reverb</td><td>Early reflections and tail, one reverb per speaker pair. With the ducker on <b>Tail only</b>, the tail is ducked here, before it joins the early reflections.</td></tr>
+  <tr><td>3. Speaker rows</td><td>Surround only. Width, Trim and Delay for each row.</td></tr>
+  <tr><td>4. Ducker</td><td>When set to <b>All</b>, it turns down the whole reverb here.</td></tr>
+  <tr><td>5. Compressor</td><td>Evens out the reverb, then adds Makeup.</td></tr>
+  <tr><td>6. EQ</td><td>The last step for the reverb, with the same EQ on every speaker.</td></tr>
+  <tr><td>7. Mix and Output</td><td>The dry sound joins, then Output sets the level of both.</td></tr>
 </table>
+<p>The ducker listens to the dry input or the sidechain, and the compressor to the reverb before the EQ. You can change the EQ without changing how much either turns down. In surround, both follow the loudest channel and turn every speaker down together, which keeps the image steady. The LFE is not processed at all.</p>
 
 <h1 id="dynamics" class="fresh">Dynamics page</h1>
 <figure><img src="../img/dynamics.webp" alt="The Dynamics page"></figure>
-<p>The ducker turns the reverb down while the source plays and lets it back up in the gaps. The compressor comes after the EQ and evens out the reverb itself. Neither touches the dry sound. The <b>Cut</b> meters show how much each is turning down.</p>
+<p>The ducker turns the reverb down while the source plays and lets it back up in the gaps. The compressor evens out the reverb itself. Both come before the EQ. Neither touches the dry sound. See <a href="#order">Processing order</a>. The <b>Cut</b> meters show how much each is turning down.</p>
 <table class="ranged">
   <tr><th>Ducker</th><th>Range</th><th>What it does</th></tr>
   <tr><td>Tail only, All</td><td></td><td>Duck the tail alone, or the early reflections too.</td></tr>
@@ -186,7 +189,19 @@
   <tr><td>Swap side and rear</td><td>Treats the side speakers as rear and the rear as side, for hosts that order them the other way.</td></tr>
 </table>
 
-<h1 id="presets">Presets</h1>
+<h1 id="eq">EQ page</h1>
+<figure><img src="../img/eq.webp" alt="The EQ page"></figure>
+<p>The EQ shapes the reverb and leaves the dry sound alone. The switch at the left turns the whole EQ on or off, and every band has a switch of its own. Turning a band's knob switches on that band and the EQ.</p>
+<table class="ranged">
+  <tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+  <tr><td>Lo cut, Hi cut</td><td>20 Hz to 20 kHz</td><td>Remove what is below or above the frequency.</td></tr>
+  <tr><td>Low, Mid, High</td><td></td><td>Three bands. The small switch makes Low and High a shelf or a bell.</td></tr>
+  <tr><td>Gain</td><td>&minus;18 to +18 dB</td><td>How much the band lifts or cuts.</td></tr>
+  <tr><td>Freq</td><td>20 Hz to 20 kHz</td><td>Where the band works.</td></tr>
+  <tr><td>Q</td><td>0.1 to 10</td><td>How narrow the band is. Higher is narrower.</td></tr>
+</table>
+
+<h1 id="presets" class="fresh">Presets</h1>
 <figure class="small"><img src="../img/browser.webp" alt="The preset browser"></figure>
 <p>Click the preset name to open the browser. Choose a section at the left, or type part of a name in the search field and press Return to load the first match.</p>
 <table>

@@ -50,7 +50,8 @@ public:
     double home (int id) const;
     void swapSlots();
     bool onB() const { return slotB; }
-    int tab = 0, surroundRow = 0;
+    enum Tab { reverbTab, dynamicsTab, surroundTab, eqTab };
+    int tab = reverbTab, surroundRow = 0;
     std::atomic<float> duckCut { 0 }, compCut { 0 };
     const surround::SurroundLayout& speakers() const { return lay; }
 

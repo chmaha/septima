@@ -17,7 +17,7 @@ The first release, 0.9.0, is on its way. Until then you can [build it yourself](
 - **A dense, smooth tail** from 64 delay lines for every stereo pair, with a ten-octave decay filter on each line.
 - **Movement without wobble.** The lines change how they mix, not how long they are, so held notes stay in tune.
 - **Surround up to 9.1.6**, with a separate reverb for every speaker pair.
-- **EQ, ducker with sidechain, and compressor** that work on the reverb and leave the dry sound alone.
+- **Ducker with sidechain, compressor and EQ**, in that order, on the reverb. The dry sound is left alone.
 - **Ten colour schemes**, a resizable window and A / B comparison.
 
 ## Systems
