@@ -8,7 +8,7 @@
 
 Septima's controls follow those of the Bricasti M7, and its 221 presets were matched to measurements of the hardware. It is not affiliated with or endorsed by Bricasti Design.
 
-The first release, 0.9.0, is on its way. Until then you can [build it yourself](#build).
+**[Download the latest release](https://github.com/chmaha/septima/releases/latest)** for Linux, Windows or macOS, or [build it yourself](#build).
 
 ## What it does
 
