@@ -60,8 +60,11 @@ int main (int argc, char** argv)
 {
     const auto home = juce::File::createTempFile ("septima");
     home.createDirectory();
+   #if ! JUCE_WINDOWS
     setenv ("HOME", home.getFullPathName().toRawUTF8(), 1);
+    setenv ("CFFIXED_USER_HOME", home.getFullPathName().toRawUTF8(), 1);
     setenv ("XDG_CONFIG_HOME", home.getChildFile (".config").getFullPathName().toRawUTF8(), 1);
+   #endif
     {
         juce::ScopedJuceInitialiser_GUI gui;
         std::unique_ptr<SeptimaProcessor> p (static_cast<SeptimaProcessor*> (createPluginFilter()));

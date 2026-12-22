@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<installer-gui-script minSpecVersion="2">
+    <title>Septima @VERSION@</title>
+    <license file="LICENSE.txt"/>
+    <options customize="allow" require-scripts="false" hostArchitectures="arm64,x86_64"/>
+    <domains enable_localSystem="true"/>
+    <volume-check><allowed-os-versions><os-version min="10.15"/></allowed-os-versions></volume-check>
+    <choices-outline>
+        <line choice="vst3"/>
+        <line choice="clap"/>
+        <line choice="au"/>
+        <line choice="documents"/>
+    </choices-outline>
+    <choice id="vst3" title="VST3"><pkg-ref id="com.github.chmaha.septima.vst3"/></choice>
+    <choice id="clap" title="CLAP"><pkg-ref id="com.github.chmaha.septima.clap"/></choice>
+    <choice id="au" title="Audio Unit"><pkg-ref id="com.github.chmaha.septima.au"/></choice>
+    <choice id="documents" title="Manual and licences" enabled="false"><pkg-ref id="com.github.chmaha.septima.documents"/></choice>
+    <pkg-ref id="com.github.chmaha.septima.vst3" version="@VERSION@">vst3.pkg</pkg-ref>
+    <pkg-ref id="com.github.chmaha.septima.clap" version="@VERSION@">clap.pkg</pkg-ref>
+    <pkg-ref id="com.github.chmaha.septima.au" version="@VERSION@">au.pkg</pkg-ref>
+    <pkg-ref id="com.github.chmaha.septima.documents" version="@VERSION@">documents.pkg</pkg-ref>
+</installer-gui-script>

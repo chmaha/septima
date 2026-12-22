@@ -1,0 +1,125 @@
+name: Build
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: linux, runner: ubuntu-22.04 }
+          - { os: windows, runner: windows-2022 }
+          - { os: macos, runner: macos-15 }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          submodules: recursive
+
+      - name: Check the tag against the project version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          version=$(sed -n 's/^project(Septima VERSION \([0-9.]*\).*/\1/p' CMakeLists.txt)
+          test "$GITHUB_REF_NAME" = "v$version"
+
+      - name: Linux packages
+        if: matrix.os == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++-12 ninja-build xvfb libasound2-dev libfreetype-dev libfontconfig1-dev libgl1-mesa-dev \
+            libx11-dev libxcomposite-dev libxcursor-dev libxext-dev libxinerama-dev libxrandr-dev libxrender-dev
+
+      - name: Configure
+        run: |
+          case "${{ matrix.os }}" in
+            linux) cmake -S . -B build -DSEPTIMA_BUILD_PLUGIN=ON -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=gcc-12 -DCMAKE_CXX_COMPILER=g++-12 ;;
+            windows) cmake -S . -B build -DSEPTIMA_BUILD_PLUGIN=ON -G "Visual Studio 17 2022" -A x64 -T ClangCL ;;
+            macos) cmake -S . -B build -DSEPTIMA_BUILD_PLUGIN=ON -G Xcode "-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64" -DCMAKE_OSX_DEPLOYMENT_TARGET=10.15 ;;
+          esac
+
+      - name: Build
+        run: |
+          case "${{ matrix.os }}" in
+            linux) more="SeptimaHostCheck clapcheck enginetest" ;;
+            windows) more="SeptimaHostCheck enginetest" ;;
+            macos) more="SeptimaHostCheck Septima_AU enginetest" ;;
+          esac
+          cmake --build build --config Release --parallel 4 --target Septima_VST3 Septima_CLAP SeptimaTest $more
+
+      - name: Test on Linux
+        if: matrix.os == 'linux'
+        run: |
+          build/enginetest
+          xvfb-run -a build/SeptimaTest_artefacts/Release/SeptimaTest
+          xvfb-run -a build/SeptimaHostCheck_artefacts/Release/SeptimaHostCheck build/Septima_artefacts/Release/VST3/Septima.vst3
+          xvfb-run -a build/clapcheck build/Septima_artefacts/Release/CLAP/Septima.clap
+
+      - name: Test on Windows
+        if: matrix.os == 'windows'
+        run: |
+          build/Release/enginetest.exe
+          build/SeptimaTest_artefacts/Release/SeptimaTest.exe
+          build/SeptimaHostCheck_artefacts/Release/SeptimaHostCheck.exe "$(cygpath -w "$PWD/build/Septima_artefacts/Release/VST3/Septima.vst3")"
+
+      - name: Test on macOS
+        if: matrix.os == 'macos'
+        run: |
+          test=build/SeptimaTest_artefacts/Release/SeptimaTest
+          build/Release/enginetest
+          CFFIXED_USER_HOME=$(mktemp -d) arch -arm64 "$test"
+          if arch -x86_64 /usr/bin/true; then CFFIXED_USER_HOME=$(mktemp -d) arch -x86_64 "$test"; fi
+          build/SeptimaHostCheck_artefacts/Release/SeptimaHostCheck build/Septima_artefacts/Release/VST3/Septima.vst3
+          mkdir -p ~/Library/Audio/Plug-Ins/Components
+          cp -R build/Septima_artefacts/Release/AU/Septima.component ~/Library/Audio/Plug-Ins/Components/
+          killall -9 AudioComponentRegistrar || true
+          auval -v aufx Sptm Chmh
+
+      - name: NSIS
+        if: matrix.os == 'windows'
+        run: |
+          test -e "/c/Program Files (x86)/NSIS/makensis.exe" || choco install nsis -y --no-progress
+          echo "C:\\Program Files (x86)\\NSIS" >> "$GITHUB_PATH"
+
+      - name: Package
+        run: sh installer/package.sh ${{ matrix.os }} build/Septima_artefacts/Release dist
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: septima-${{ matrix.os }}
+          path: dist/*
+          if-no-files-found: error
+          compression-level: 0
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Draft the release
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/* --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" dist/* --draft --verify-tag --title "Septima ${GITHUB_REF_NAME#v}" --notes "Write the notes, then publish."
+          fi
