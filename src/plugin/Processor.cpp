@@ -5,8 +5,8 @@ namespace
 {
 constexpr float kWetTrim = 0.75f;
 
-float dryLevel (double mix) { return float (mix <= 50 ? 1.0 : std::pow (2 - 0.02 * mix, 1.5)); }
-float wetLevel (double mix) { return float (mix >= 50 ? 1.0 : std::pow (0.02 * mix, 1.5)); }
+float dryLevel (double mix) { return float (mix <= 50 ? 1.0 : std::pow (std::max (0.0, 2 - mix / 50), 1.5)); }
+float wetLevel (double mix) { return float (mix >= 50 ? 1.0 : std::pow (std::max (0.0, mix / 50), 1.5)); }
 }
 
 SeptimaProcessor::SeptimaProcessor()

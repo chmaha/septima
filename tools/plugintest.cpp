@@ -179,7 +179,8 @@ int main (int argc, char** argv)
                 const double d = same.getSample (0, i), w = full.getSample (0, i);
                 worst = std::max ({ worst, std::abs (half.getSample (0, i) - d - w), std::abs (low.getSample (0, i) - d - std::pow (0.7, 1.5) * w), std::abs (high.getSample (0, i) - std::pow (0.5, 1.5) * d - w) });
             }
-            check (worst < 1e-4, "mix follows its curve at 35, 50, 75 and 100");
+            const bool sound = std::isfinite (full.getRMSLevel (0, 0, 24000)) && full.getRMSLevel (0, 0, 24000) > 1e-3f;
+            check (sound && worst < 1e-4, "mix follows its curve at 35, 50, 75 and 100");
         }
         set (*p, param::mix, 40);
         bool finite = true;
