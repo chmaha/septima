@@ -73,7 +73,7 @@ EngineSettings engineSettings (const Controls& c, const Laws& laws)
     else if (amount > 0)
     {
         const double step = std::clamp (c.modulation / 10, 0.0, 1.0);
-        l.stray = std::clamp ((c.modulation - 3) / 3, 0.0, 1.0);
+        l.stray = std::clamp ((c.modulation - 3) / 3, 0.35, 1.0);
         l.motion = 0.7 + 0.2 * step;
         l.onsetMotion = 0.7 + 0.1 * step;
         l.motionHz = 0.35 + 0.75 * step;
