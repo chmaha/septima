@@ -69,22 +69,26 @@ jobs:
       - name: Test on Windows
         if: matrix.os == 'windows'
         run: |
-          build/Release/enginetest.exe
-          build/SeptimaTest_artefacts/Release/SeptimaTest.exe
-          build/SeptimaHostCheck_artefacts/Release/SeptimaHostCheck.exe "$(cygpath -w "$PWD/build/Septima_artefacts/Release/VST3/Septima.vst3")"
+          failed=0
+          build/Release/enginetest.exe 60 || failed=1
+          build/SeptimaTest_artefacts/Release/SeptimaTest.exe || failed=1
+          build/SeptimaHostCheck_artefacts/Release/SeptimaHostCheck.exe "$(cygpath -w "$PWD/build/Septima_artefacts/Release/VST3/Septima.vst3")" || failed=1
+          exit $failed
 
       - name: Test on macOS
         if: matrix.os == 'macos'
         run: |
           test=build/SeptimaTest_artefacts/Release/SeptimaTest
-          build/Release/enginetest
-          CFFIXED_USER_HOME=$(mktemp -d) arch -arm64 "$test"
-          if arch -x86_64 /usr/bin/true; then CFFIXED_USER_HOME=$(mktemp -d) arch -x86_64 "$test"; fi
-          build/SeptimaHostCheck_artefacts/Release/SeptimaHostCheck build/Septima_artefacts/Release/VST3/Septima.vst3
+          failed=0
+          build/Release/enginetest 60 || failed=1
+          arch -arm64 "$test" || failed=1
+          if arch -x86_64 /usr/bin/true; then arch -x86_64 "$test" || failed=1; fi
+          build/SeptimaHostCheck_artefacts/Release/SeptimaHostCheck build/Septima_artefacts/Release/VST3/Septima.vst3 || failed=1
           mkdir -p ~/Library/Audio/Plug-Ins/Components
           cp -R build/Septima_artefacts/Release/AU/Septima.component ~/Library/Audio/Plug-Ins/Components/
           killall -9 AudioComponentRegistrar || true
-          auval -v aufx Sptm Chmh
+          auval -v aufx Sptm Chmh || failed=1
+          exit $failed
 
       - name: NSIS
         if: matrix.os == 'windows'

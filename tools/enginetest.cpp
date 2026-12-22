@@ -4,6 +4,7 @@
 #include <chrono>
 #include <cmath>
 #include <cstdio>
+#include <cstdlib>
 #include <ctime>
 #include <string>
 #include <thread>
@@ -61,8 +62,9 @@ static double highest (const std::vector<float>& x, std::size_t from, std::size_
     return p;
 }
 
-int main()
+int main (int argc, char** argv)
 {
+    const double mostLoad = argc > 1 ? std::atof (argv[1]) : 25;
     char text[256];
     const Algorithm all[] { Algorithm::v1, Algorithm::v2, Algorithm::nonlinear };
     const char* names[] { "V1", "V2", "NonLin" };
@@ -105,7 +107,7 @@ int main()
             run (r, in, 128);
             const double load = 25.0 * double (std::clock() - t) / CLOCKS_PER_SEC;
             std::snprintf (text, sizeof text, "%s at %.0f Hz uses %.1f %% of one core", names[a], rate, load);
-            report (load < 25, text);
+            report (load < mostLoad, text);
         }
 
     {
