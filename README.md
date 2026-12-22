@@ -30,7 +30,7 @@ The first release, 0.9.0, is on its way. Until then you can [build it yourself](
 
 ## Build
 
-You need CMake 3.22 or later and a C++20 compiler: GCC 12 or Clang on Linux, Visual Studio 2022 with its Clang tools on Windows, or Xcode on macOS.
+You need CMake 3.22 or later and a C++20 compiler: GCC 12 or Clang on Linux, Visual Studio 2022 with its Clang tools on Windows, or Apple's Command Line Tools on macOS (`xcode-select --install`). The full Xcode app should not be needed, though our own Mac builds use it.
 
     git clone --recursive https://github.com/chmaha/septima
     cd septima
@@ -39,7 +39,7 @@ You need CMake 3.22 or later and a C++20 compiler: GCC 12 or Clang on Linux, Vis
 
 On Windows, add `-T ClangCL` to the first `cmake` command. If you cloned without `--recursive`, run `git submodule update --init --recursive` first.
 
-The plugins are then in `build-plugin/Septima_artefacts/Release`. On Linux, copy `VST3/Septima.vst3` to `~/.vst3` and `CLAP/Septima.clap` to `~/.clap`. The [build workflow](.github/workflows/release.yml) lists the Linux packages you need and the exact settings used on each system.
+The plugins are then in `build-plugin/Septima_artefacts/Release`. On Linux, copy `VST3/Septima.vst3` to `~/.vst3` and `CLAP/Septima.clap` to `~/.clap`. On macOS, copy them to `VST3` and `CLAP` in `~/Library/Audio/Plug-Ins`, and `AU/Septima.component` to `Components` there. The [build workflow](.github/workflows/release.yml) lists the Linux packages you need and the exact settings used on each system.
 
 <details>
 <summary>Tests and documentation</summary>
