@@ -48,3 +48,4 @@ th { color: #3e63dd; }
 td:first-child { font-weight: 500; width: 25%; }
 table.ranged td:nth-child(2) { width: 25%; }
 tr, table { break-inside: avoid; }
+table.research td:first-child { width: 32%; }

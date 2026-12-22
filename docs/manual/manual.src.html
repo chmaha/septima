@@ -29,6 +29,7 @@
     <li><a href="#presets">Presets</a></li>
     <li><a href="#help">If something is not right</a></li>
     <li><a href="#licence">Credits and licence</a></li>
+    <li><a href="#research">Built on published research</a></li>
   </ol>
 </section>
 
@@ -235,8 +236,26 @@
 
 <h1 id="licence">Credits and licence</h1>
 <p>Septima is by chmaha. It is free software under the GNU General Public License, version 3. The source is at <a href="https://github.com/chmaha/septima">github.com/chmaha/septima</a>.</p>
-<p>The reverb rests on published research. Every source is listed at <a href="https://github.com/chmaha/septima/blob/main/docs/SOURCES.md">docs/SOURCES.md</a> in the source.</p>
 <p>Some preset values come from <a href="https://github.com/pschopen/Miracle7">Miracle7</a> by Philip Schopen, also under the GPL, version 3. Septima is built with JUCE and clap-juce-extensions, and uses the Outfit typeface under the SIL Open Font License. Claude generated some of this code.</p>
 <p>Septima is not affiliated with or endorsed by Bricasti Design. Bricasti and M7 are names belonging to Bricasti Design, used here only to describe what Septima's controls follow. VST is a registered trademark of Steinberg Media Technologies GmbH.</p>
+
+<h1 id="research" class="fresh">Built on published research</h1>
+<p>Septima stands on more than sixty years of work by people who shared what they found. This is what each part rests on. The tail, decay filters, EQ and ducker come from <a href="https://github.com/chmaha/skyloom">Skyloom</a>, by the same author.</p>
+<table class="research">
+  <tr><th>Part</th><th>Source</th></tr>
+  <tr><td>Echoes that build into reverb</td><td>M. R. Schroeder, <b>Natural Sounding Artificial Reverberation</b>, J. Audio Eng. Soc. 10(3), 1962</td></tr>
+  <tr><td>Delay lines joined by a lossless mixer</td><td>M. A. Gerzon, <b>Synthetic Stereo Reverberation</b>, Studio Sound 13 and 14, 1971 and 1972</td></tr>
+  <tr><td>Many channels in one network</td><td>J. Stautner, M. Puckette, <b>Designing Multi-Channel Reverberators</b>, Computer Music Journal 6(1), 1982</td></tr>
+  <tr><td>Every line fading at the same rate</td><td>J.-M. Jot, A. Chaigne, <b>Digital Delay Networks for Designing Artificial Reverberators</b>, AES 90th Convention, 1991</td></tr>
+  <tr><td>Early reflections</td><td>J. A. Moorer, <b>About This Reverberation Business</b>, Computer Music Journal 3(2), 1979</td></tr>
+  <tr><td>Scattering that thickens the tail</td><td>S. J. Schlecht, E. A. P. Habets, <b><a href="https://doi.org/10.1109/TASLP.2020.3001395">Scattering in Feedback Delay Networks</a></b>, IEEE/ACM TASLP 28, 2020</td></tr>
+  <tr><td>Movement without wobble</td><td>S. J. Schlecht, E. A. P. Habets, <b><a href="https://doi.org/10.1121/1.4928394">Time-varying feedback matrices in feedback delay networks and their application in artificial reverberation</a></b>, JASA 138(3), 2015</td></tr>
+  <tr><td>Decay by frequency</td><td>V. Välimäki, K. Prawda, S. J. Schlecht, <b>Two-Stage Attenuation Filter for Artificial Reverberation</b>, IEEE Signal Processing Letters 31, 2024</td></tr>
+  <tr><td>EQ that stays true near the top</td><td>M. Vicanek, <b><a href="https://www.vicanek.de/articles/BiquadFits.pdf">Matched Second Order Digital Filters</a></b>, 2016</td></tr>
+  <tr><td>Filter shapes</td><td>R. Bristow-Johnson, <b>Audio EQ Cookbook</b>, W3C Working Group Note, 2021</td></tr>
+  <tr><td>Measuring echo density</td><td>J. S. Abel, P. Huang, <b>A Simple, Robust Measure of Reverberation Echo Density</b>, AES 121st Convention, 2006</td></tr>
+  <tr><td>Random numbers</td><td>G. L. Steele, D. Lea, C. H. Flood, <b>Fast Splittable Pseudorandom Number Generators</b>, OOPSLA 2014, with constants from S. Vigna's splitmix64</td></tr>
+</table>
+<p>The rules that turn the knobs into sound, the early reflection patterns and the shape of NonLin come from no paper. They were fitted to measurements of the Bricasti M7. The <a href="https://github.com/chmaha/septima/blob/main/docs/SOURCES.md">full references</a> are on GitHub.</p>
 </body>
 </html>
