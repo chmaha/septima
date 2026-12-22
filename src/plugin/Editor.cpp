@@ -872,7 +872,7 @@ void About::paint (juce::Graphics& g)
     line (juce::String::fromUTF8 ("\xc2\xa9 2026 chmaha. Free software under the GNU General Public License,"), 242, 14, s.dim);
     line ("version 3. You may share and change it. It comes with no warranty.", 262, 14, s.dim);
     line ("Credits", 296, 15, s.ink, 500);
-    line ("Some preset values come from Miracle7 by Philip Schopen.", 318, 14, s.dim);
+    line ("Some preset values come from Miracle7 by pschopen.", 318, 14, s.dim);
     line ("Built with JUCE, CLAP, the Outfit typeface and Radix Colors.", 338, 14, s.dim);
     line ("Not affiliated with or endorsed by Bricasti Design.", 366, 14, s.dim);
     line ("VST is a registered trademark of Steinberg Media Technologies GmbH.", 386, 14, s.dim);

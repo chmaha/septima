@@ -57,7 +57,7 @@ The plugins are then in `build-plugin/Septima_artefacts/Release`. On Linux, copy
 
 ## Credits and licence
 
-Septima is by chmaha. It is free software under the GNU General Public License, version 3 ([LICENSE](LICENSE)). Some preset values come from [Miracle7](https://github.com/pschopen/Miracle7) by Philip Schopen, also GPL-3.
+Septima is by chmaha. It is free software under the GNU General Public License, version 3 ([LICENSE](LICENSE)). Some preset values come from [Miracle7](https://github.com/pschopen/Miracle7) by pschopen, also GPL-3.
 
 The reverb rests on published research, listed in [docs/SOURCES.md](docs/SOURCES.md).
 
